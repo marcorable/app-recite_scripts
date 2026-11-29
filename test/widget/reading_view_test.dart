@@ -12,15 +12,14 @@ import 'package:maltto/src/features/scripts/model/script.dart';
 import 'package:maltto/src/shared/design/app_tokens.dart';
 
 void main() {
-  testWidgets('완료 현재 대기 어절을 구분하고 Repository 상태로만 전진한다', (tester) async {
+  testWidgets('마지막으로 읽은 어절을 현재 포인터로 표시한다', (tester) async {
     final repository = _ReadingRepository(_state(currentWordIndex: 1));
     final semantics = tester.ensureSemantics();
     await _pumpView(tester, repository);
     await tester.pumpAndSettle();
 
-    expect(find.bySemanticsLabel('완료한 어절, 오늘'), findsOneWidget);
-    expect(find.bySemanticsLabel('현재 어절, 읽을'), findsOneWidget);
-    expect(find.bySemanticsLabel('대기 중인 어절, 문장을'), findsOneWidget);
+    expect(find.bySemanticsLabel('현재 어절, 오늘'), findsOneWidget);
+    expect(find.bySemanticsLabel('대기 중인 어절, 읽을'), findsOneWidget);
 
     await tester.tap(find.text('문장을'));
     await tester.pump();
@@ -29,8 +28,8 @@ void main() {
 
     repository.emit(_state(currentWordIndex: 3, generation: 1));
     await tester.pump();
-    expect(find.bySemanticsLabel('현재 어절, 천천히'), findsOneWidget);
-    expect(find.bySemanticsLabel('완료한 어절, 문장을'), findsOneWidget);
+    expect(find.bySemanticsLabel('현재 어절, 문장을'), findsOneWidget);
+    expect(find.bySemanticsLabel('완료한 어절, 읽을'), findsOneWidget);
     semantics.dispose();
   });
 
@@ -47,6 +46,8 @@ void main() {
     await _pumpView(tester, repository);
 
     expect(find.text('2/3회'), findsOneWidget);
+    expect(find.text('듣는 중'), findsOneWidget);
+    expect(find.bySemanticsLabel('마이크 상태, 듣는 중'), findsOneWidget);
     expect(find.bySemanticsLabel('현재 2회차, 전체 3회, 1회 남음'), findsOneWidget);
     expect(find.text('01:02:03'), findsOneWidget);
     expect(find.bySemanticsLabel('경과 시간, 1시간 2분 3초'), findsOneWidget);
@@ -79,6 +80,36 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('실제 인식 준비 상태에 따라 마이크 상태 문구와 아이콘을 구분한다', (tester) async {
+    final repository = _ReadingRepository(
+      _state(recognitionStatus: ReadingRecognitionStatus.preparing),
+    );
+    final semantics = tester.ensureSemantics();
+    await _pumpView(tester, repository);
+
+    expect(find.text('마이크 준비 중'), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.mic), findsOneWidget);
+    expect(find.bySemanticsLabel('마이크 상태, 마이크 준비 중'), findsOneWidget);
+    expect(
+      tester
+          .getSemantics(find.bySemanticsLabel('마이크 상태, 마이크 준비 중'))
+          .getSemanticsData()
+          .flagsCollection
+          .isLiveRegion,
+      isTrue,
+    );
+
+    repository.emit(
+      _state(recognitionStatus: ReadingRecognitionStatus.listening),
+    );
+    await tester.pump();
+
+    expect(find.text('듣는 중'), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.mic_fill), findsOneWidget);
+    expect(find.bySemanticsLabel('마이크 상태, 듣는 중'), findsOneWidget);
+    semantics.dispose();
+  });
+
   testWidgets('한 어절 뒤로는 정확히 하나만 이동하고 첫 어절에서 비활성화된다', (tester) async {
     final repository = _ReadingRepository(_state(currentWordIndex: 2));
     final semantics = tester.ensureSemantics();
@@ -103,7 +134,7 @@ void main() {
     await tester.pump();
     expect(repository.state?.currentWordIndex, 1);
     expect(repository.moveBackCallCount, 1);
-    expect(find.bySemanticsLabel('현재 어절, 읽을'), findsOneWidget);
+    expect(find.bySemanticsLabel('현재 어절, 오늘'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('reading-move-back-button')));
     await tester.pump();
@@ -142,25 +173,25 @@ void main() {
     }
 
     expectActionBackground();
+    final iconFinder = find.byKey(const Key('reading-move-back-icon'));
     expect(
-      find.byKey(const Key('reading-move-back-disabled-indicator')),
-      findsNothing,
+      tester.widget<Icon>(iconFinder),
+      isA<Icon>()
+          .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
+          .having((icon) => icon.color, 'color', AppColors.brand),
     );
 
     repository.emit(_state(currentWordIndex: 0));
     await tester.pump();
 
     expectActionBackground();
-    final disabledIndicator = find.byKey(
-      const Key('reading-move-back-disabled-indicator'),
-    );
-    expect(disabledIndicator, findsOneWidget);
     expect(
-      tester.widget<Icon>(disabledIndicator),
+      tester.widget<Icon>(iconFinder),
       isA<Icon>()
-          .having((icon) => icon.icon, 'icon', CupertinoIcons.slash_circle_fill)
-          .having((icon) => icon.color, 'color', AppColors.brand),
+          .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
+          .having((icon) => icon.color, 'color', AppColors.placeholder),
     );
+    expect(find.byIcon(CupertinoIcons.slash_circle_fill), findsNothing);
     final button = tester.widget<CupertinoButton>(
       find.byKey(const Key('reading-move-back-button')),
     );
@@ -234,6 +265,35 @@ void main() {
     expect(repository.state?.status, ReadingSessionStatus.exited);
   });
 
+  testWidgets('스크린샷의 일시적인 inactive 상태에서는 낭독을 유지한다', (tester) async {
+    final repository = _ReadingRepository(_state(currentWordIndex: 2));
+    await _pumpView(tester, repository);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+
+    expect(repository.leaveCallCount, 0);
+    expect(repository.state?.status, ReadingSessionStatus.running);
+    expect(find.text('낭독 완료'), findsNothing);
+    expect(find.text('낭독 종료'), findsNothing);
+  });
+
+  testWidgets('앱이 paused 상태로 전환되면 낭독을 종료한다', (tester) async {
+    final repository = _ReadingRepository(_state(currentWordIndex: 2));
+    await _pumpView(tester, repository);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pumpAndSettle();
+
+    expect(repository.leaveCallCount, 1);
+    expect(repository.state?.status, ReadingSessionStatus.exited);
+    expect(find.text('낭독 완료'), findsNothing);
+  });
+
   testWidgets('복구 불가 STT 오류는 원인을 한 번만 알리고 목록 복귀를 제공한다', (tester) async {
     final repository = _ReadingRepository(
       _state(
@@ -290,6 +350,7 @@ void main() {
 
     expect(find.text('1회 낭독 완료'), findsOneWidget);
     expect(find.text('2/2회를 이어서 낭독할까요?'), findsOneWidget);
+    expect(find.text('듣는 중'), findsNothing);
     expect(repository.continueCallCount, 0);
 
     await tester.tap(
@@ -431,12 +492,17 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final repository = _ReadingRepository(
-      _state(totalRepetitions: 10, elapsed: const Duration(minutes: 2)),
+      _state(
+        totalRepetitions: 10,
+        elapsed: const Duration(minutes: 2),
+        recognitionStatus: ReadingRecognitionStatus.preparing,
+      ),
     );
     await _pumpView(tester, repository);
 
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('reading-status-stacked')), findsOneWidget);
+    expect(find.text('마이크 준비 중'), findsOneWidget);
   });
 
   testWidgets('대본 스크롤 하단은 떠 있는 뒤로 액션만큼 여백을 확보한다', (tester) async {
@@ -515,6 +581,8 @@ ReadingSessionState _state({
   Object? currentWordIndex = 0,
   List<String> words = const ['오늘', '읽을', '문장을', '천천히', '말합니다'],
   Duration elapsed = Duration.zero,
+  ReadingRecognitionStatus recognitionStatus =
+      ReadingRecognitionStatus.listening,
   int generation = 1,
   ReadingSessionFailure? failure,
 }) {
@@ -531,6 +599,7 @@ ReadingSessionState _state({
     totalWords: words.length,
     elapsed: elapsed,
     generation: generation,
+    recognitionStatus: recognitionStatus,
     failure: failure,
   );
 }
@@ -638,5 +707,6 @@ ReadingSessionState _copyState(
   totalWords: state.totalWords,
   elapsed: state.elapsed,
   generation: generation ?? state.generation,
+  recognitionStatus: state.recognitionStatus,
   failure: failure ?? state.failure,
 );

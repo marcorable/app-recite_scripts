@@ -23,13 +23,24 @@ TestFlight와 스토어 배포는 `release` 브랜치와 보호된 배포 workfl
 4. 서명 전과 동일한 소스 커밋에서 release artifact를 만든다.
 5. 업로드 결과와 artifact 식별자만 기록하고 자격 증명은 즉시 정리한다.
 
+### iOS 수출 규정 준수
+
+앱은 자체 암호화 기능이나 비표준 암호화 알고리즘을 구현하지 않고 Apple 플랫폼과
+일반 서비스 통신에서 제공하는 면제 대상 암호화만 사용한다. 따라서
+`Info.plist`의 `ITSAppUsesNonExemptEncryption`을 `false`로 선언해 App Store
+Connect가 빌드마다 같은 수출 규정 준수 질문을 반복하지 않도록 한다.
+
+자체 암호 모듈, 종단간 암호화, VPN, 보안 통신 기능 또는 암호화 관련 서드파티
+라이브러리를 추가할 때는 이 선언을 그대로 유지하지 말고 Apple의 최신 수출 규정
+안내와 배포 국가 요건을 다시 검토한다.
+
 ## Xcode Cloud 버전 관리
 
 앱 버전과 빌드 번호는 서로 다른 원본에서 관리한다.
 
 | 값 | 단일 원본 | 예시 |
 |---|---|---|
-| 앱 버전 | `pubspec.yaml`의 `version`에서 `+` 앞부분 | `0.1.0` |
+| 앱 버전 | `pubspec.yaml`의 `version`에서 `+` 앞부분 | `0.2.0` |
 | 로컬 빌드 번호 | `pubspec.yaml`의 `version`에서 `+` 뒷부분 | `1` |
 | Xcode Cloud 빌드 번호 | Xcode Cloud의 `CI_BUILD_NUMBER` | `42` |
 
@@ -64,7 +75,7 @@ release → main: 테스트 완료 뒤 정식 출시 후보 확정
 
 | 값 | 단일 원본 | 예시 |
 |---|---|---|
-| 앱 버전(`versionName`) | `pubspec.yaml`의 `version`에서 `+` 앞부분 | `0.1.0` |
+| 앱 버전(`versionName`) | `pubspec.yaml`의 `version`에서 `+` 앞부분 | `0.2.0` |
 | 로컬 빌드 번호 | `pubspec.yaml`의 `version`에서 `+` 뒷부분 | `1` |
 | Play 빌드 번호(`versionCode`) | `100000 + GITHUB_RUN_NUMBER × 10 + GITHUB_RUN_ATTEMPT` | `100421` |
 
