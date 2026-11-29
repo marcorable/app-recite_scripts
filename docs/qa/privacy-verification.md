@@ -66,4 +66,4 @@ xattr -p com.apple.metadata:com_apple_backup_excludeItem "$container/Library/App
 
 ## 결과 기록
 
-`docs/qa/evidence-template.md` 형식으로 빌드 SHA, 기기·OS, 케이스 ID, 결과, 정제된 증거 위치를 기록한다. 실패 시 원본 캡처를 저장소에 커밋하지 말고 민감 정보를 제거한 재현 정보만 별도 Issue에 남긴다.
+`docs/qa/evidence-template.md` 형식으로 빌드 SHA, 기기·OS, 케이스 ID, 결과, 정제된 증거 위치를 해당 Linear·GitHub Issue 댓글에 기록한다. 실패 시 원본 캡처를 저장소에 커밋하지 말고 민감 정보를 제거한 재현 정보만 별도 Issue에 남긴다.
