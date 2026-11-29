@@ -29,7 +29,7 @@
 
 ## 산출물
 
-- `fastlane/metadata/`와 Google Play용 스토어 문구, `docs/store/privacy-policy.md`, `docs/store/review-notes.md`, `docs/store/data-safety.md`, 출시 후 피드백 요약(`docs/log/`)
+- `fastlane/metadata/`와 Google Play용 스토어 문구, `docs/store/privacy-policy.md`, `docs/store/review-notes.md`, `docs/store/data-safety.md`. 출시 후 피드백은 이슈로 관리한다.
 
 ## 완료 기준
 
