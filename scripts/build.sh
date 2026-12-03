@@ -1,5 +1,5 @@
 #!/bin/bash
-# Flutter Android·iOS 빌드. AGENTS.md 8번 검증 루프 3·4단계.
+# Flutter Android debug APK와 iOS Simulator debug 빌드.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 echo "Android debug APK 빌드"

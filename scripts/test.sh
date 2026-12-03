@@ -1,5 +1,5 @@
 #!/bin/bash
-# Flutter 포맷·정적 분석·테스트. AGENTS.md 8번 검증 루프 1·2단계.
+# Flutter 포맷 검사, 정적 분석, 유닛·위젯 테스트.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 (cd "$FLUTTER_PROJECT" && dart format --output=none --set-exit-if-changed .)
