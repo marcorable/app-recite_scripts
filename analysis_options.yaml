@@ -6,4 +6,3 @@ analyzer:
   exclude:
     - android/**
     - ios/**
-    - spikes/**
