@@ -25,7 +25,7 @@ void main() {
     expect(scripts.single.body, '직접 작성한 문장을 또박또박 읽습니다.');
     expect(scripts.single.createdAt, createdAt);
     expect(scripts.single.updatedAt, updatedAt);
-    expect(() => scripts.clear(), throwsUnsupportedError);
+    expect(scripts.clear, throwsUnsupportedError);
   });
 
   test('조회·추가·삭제 명령을 Service에 전달한다', () async {

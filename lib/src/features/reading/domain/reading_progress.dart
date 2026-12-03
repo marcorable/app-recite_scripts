@@ -1,5 +1,5 @@
-import 'cursor_matcher.dart';
-import 'text_normalizer.dart';
+import 'package:maltto/src/features/reading/domain/cursor_matcher.dart';
+import 'package:maltto/src/features/reading/domain/text_normalizer.dart';
 
 enum TranscriptKind { partial, finalResult }
 

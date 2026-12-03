@@ -1,5 +1,5 @@
-import 'script_tokenizer.dart';
-import 'text_normalizer.dart';
+import 'package:maltto/src/features/reading/domain/script_tokenizer.dart';
+import 'package:maltto/src/features/reading/domain/text_normalizer.dart';
 
 final class MatchingPolicy {
   const MatchingPolicy({

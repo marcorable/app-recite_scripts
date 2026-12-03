@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
-import 'generated/stt_api.g.dart' as pigeon;
-import 'stt_models.dart';
-import 'stt_service.dart';
+import 'package:maltto/src/infrastructure/stt/generated/stt_api.g.dart'
+    as pigeon;
+import 'package:maltto/src/infrastructure/stt/stt_models.dart';
+import 'package:maltto/src/infrastructure/stt/stt_service.dart';
 
 final class PigeonSttService implements SttService, pigeon.NativeSttFlutterApi {
   PigeonSttService({pigeon.NativeSttHostApi? host})

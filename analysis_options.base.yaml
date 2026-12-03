@@ -1,0 +1,39 @@
+# Flutter 공통 정적 분석·포맷 기준. 원본은 marcorable-squad/fields/flutter/lint/이다.
+# 제품 저장소에는 sync.sh가 analysis_options.base.yaml로 복사한다. 사본을 고치지 않는다.
+# 제품의 analysis_options.yaml이 `include: analysis_options.base.yaml`로 상속하고,
+# 제품만의 예외(analyzer.exclude 추가 등)는 그 파일에 둔다.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - "**/generated/**"
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+formatter:
+  page_width: 80
+
+linter:
+  rules:
+    # 비동기와 자원 정리
+    - unawaited_futures
+    - discarded_futures
+    - cancel_subscriptions
+    - close_sinks
+    # 타입
+    - avoid_dynamic_calls
+    - only_throw_errors
+    # 표기
+    - always_use_package_imports
+    - directives_ordering
+    - prefer_single_quotes
+    - prefer_final_locals
+    - prefer_final_fields
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - unnecessary_lambdas
