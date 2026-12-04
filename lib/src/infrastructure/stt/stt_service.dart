@@ -1,4 +1,4 @@
-import 'stt_models.dart';
+import 'package:maltto/src/infrastructure/stt/stt_models.dart';
 
 abstract interface class SttService {
   Future<SttAvailability> checkAvailability({required String locale});

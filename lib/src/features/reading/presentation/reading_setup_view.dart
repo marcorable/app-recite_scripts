@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
-import 'package:maltto/src/features/reading/presentation/reading_setup_view_model.dart';
 import 'package:maltto/src/features/reading/data/reading_session_repository.dart';
 import 'package:maltto/src/features/reading/domain/reading_session.dart';
+import 'package:maltto/src/features/reading/presentation/reading_setup_view_model.dart';
 import 'package:maltto/src/shared/design/app_tokens.dart';
 
 final class ReadingSetupView extends StatefulWidget {

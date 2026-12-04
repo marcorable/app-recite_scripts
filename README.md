@@ -21,6 +21,25 @@ Flutter와 Dart 패키지 등 제3자 구성 요소에는 각 저작권자의 �
 `cupertino_icons`는 앱의 삭제·뒤로 이동 등 Cupertino 아이콘 글꼴을
 제공하므로 런타임 의존성으로 유지한다.
 
+## 구조
+
+Flutter 앱 하나가 iOS 26+와 Android 13(API 33)+에서 돈다. 음성 인식은 각 플랫폼의 온디바이스 엔진을 쓰고, 대본은 기기 안의 SQLite에만 저장한다.
+
+```text
+lib/src/
+├── app/             앱 조립과 시작
+├── features/
+│   ├── scripts/     대본 목록·추가·삭제
+│   └── reading/     낭독 세션, 어절 매칭(domain/은 순수 Dart)
+├── infrastructure/  drift 저장, 플랫폼 STT, Firebase 같은 외부 경계
+└── shared/          여러 기능이 쓰는 디자인 값과 위젯
+pigeons/             Dart·Swift·Kotlin 브리지 계약
+ios/Runner/          SpeechAnalyzer 어댑터
+android/app/         온디바이스 SpeechRecognizer 어댑터
+```
+
+의존은 `View → ViewModel → Repository → Service` 한 방향이다. 이렇게 정한 이유는 [`docs/decisions/`](docs/decisions/)에 있다.
+
 ## 로컬 검증
 
 Flutter 3.47.7과 Dart 3.13.5를 기준으로 한다.
@@ -39,4 +58,4 @@ flutter pub get
 ./scripts/screenshot.sh ios
 ```
 
-서명 없는 검증과 실제 배포 절차는 [`docs/deployment.md`](docs/deployment.md)에 분리해 두었다.
+배포 흐름과 서명은 [`.claude/skills/release/deployment.md`](.claude/skills/release/deployment.md)에 있다.

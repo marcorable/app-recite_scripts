@@ -1,4 +1,4 @@
-import 'text_normalizer.dart';
+import 'package:maltto/src/features/reading/domain/text_normalizer.dart';
 
 /// [start]와 [end]는 원문 String의 UTF-16 오프셋이며 [end]는 범위 밖이다.
 final class ScriptToken {

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:maltto/src/features/reading/data/reading_session_repository.dart';
 import 'package:maltto/src/features/reading/data/reading_session_diagnostics.dart';
+import 'package:maltto/src/features/reading/data/reading_session_repository.dart';
 import 'package:maltto/src/features/reading/data/reading_session_timer.dart';
 import 'package:maltto/src/features/reading/domain/reading_progress.dart';
 import 'package:maltto/src/features/reading/domain/reading_session.dart';
@@ -32,6 +32,7 @@ final class LocalReadingSessionRepository implements ReadingSessionRepository {
       StreamController<ReadingSessionState>.broadcast(sync: true);
 
   ReadingSessionReducer? _reducer;
+  // ignore: cancel_subscriptions
   StreamSubscription<SttEvent>? _sttSubscription;
   ReadingSessionTimer? _timer;
   DateTime? _startedAt;

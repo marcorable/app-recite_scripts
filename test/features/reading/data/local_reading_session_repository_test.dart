@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:maltto/src/features/reading/data/local_reading_session_repository.dart';
-import 'package:maltto/src/features/reading/data/reading_session_repository.dart';
 import 'package:maltto/src/features/reading/data/reading_session_diagnostics.dart';
+import 'package:maltto/src/features/reading/data/reading_session_repository.dart';
 import 'package:maltto/src/features/reading/data/reading_session_timer.dart';
 import 'package:maltto/src/features/reading/domain/reading_session.dart';
 import 'package:maltto/src/features/scripts/model/script.dart';
@@ -809,7 +809,9 @@ final class _FakeSttService implements SttService {
     }
     await startBarrier?.future;
     final startError = this.startError;
-    if (startError != null) throw startError;
+    if (startError != null) {
+      Error.throwWithStackTrace(startError, StackTrace.current);
+    }
   }
 
   @override
@@ -818,7 +820,9 @@ final class _FakeSttService implements SttService {
     if (activeRecognitionCount > 0) activeRecognitionCount--;
     await cancelBarrier?.future;
     final cancelError = this.cancelError;
-    if (cancelError != null) throw cancelError;
+    if (cancelError != null) {
+      Error.throwWithStackTrace(cancelError, StackTrace.current);
+    }
   }
 
   @override

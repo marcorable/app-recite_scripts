@@ -71,7 +71,7 @@ final class _FakeAppCheckClient implements AppCheckClient {
     androidProvider = providerAndroid;
     appleProvider = providerApple;
     if (error case final activationError?) {
-      throw activationError;
+      Error.throwWithStackTrace(activationError, StackTrace.current);
     }
   }
 
@@ -79,7 +79,7 @@ final class _FakeAppCheckClient implements AppCheckClient {
   Future<String?> getToken({required bool forceRefresh}) async {
     this.forceRefresh = forceRefresh;
     if (tokenError case final getTokenError?) {
-      throw getTokenError;
+      Error.throwWithStackTrace(getTokenError, StackTrace.current);
     }
     return token;
   }

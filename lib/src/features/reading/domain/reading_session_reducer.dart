@@ -1,6 +1,6 @@
-import 'cursor_matcher.dart';
-import 'reading_progress.dart';
-import 'reading_session.dart';
+import 'package:maltto/src/features/reading/domain/cursor_matcher.dart';
+import 'package:maltto/src/features/reading/domain/reading_progress.dart';
+import 'package:maltto/src/features/reading/domain/reading_session.dart';
 
 final class ReadingSessionReducer {
   ReadingSessionReducer({

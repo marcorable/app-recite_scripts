@@ -5,12 +5,12 @@ import 'package:flutter/rendering.dart';
 import 'package:maltto/src/features/reading/domain/reading_session.dart';
 import 'package:maltto/src/features/reading/presentation/reading_view_model.dart';
 import 'package:maltto/src/features/scripts/presentation/script_navigation_actions.dart';
-import 'package:maltto/src/shared/design/app_tokens.dart';
 import 'package:maltto/src/shared/design/app_components.dart';
+import 'package:maltto/src/shared/design/app_tokens.dart';
 
-part 'reading_view_components.dart';
 part 'reading_script.dart';
 part 'reading_terminal_states.dart';
+part 'reading_view_components.dart';
 
 final class ReadingView extends StatefulWidget {
   const ReadingView({required this.viewModel, super.key});

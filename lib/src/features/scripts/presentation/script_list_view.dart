@@ -6,14 +6,14 @@ import 'package:maltto/src/features/reading/presentation/reading_setup_view.dart
 import 'package:maltto/src/features/reading/presentation/reading_view.dart';
 import 'package:maltto/src/features/reading/presentation/reading_view_model.dart';
 import 'package:maltto/src/features/scripts/model/script.dart';
+import 'package:maltto/src/features/scripts/presentation/duo_toolbar_controller.dart';
 import 'package:maltto/src/features/scripts/presentation/script_create_view.dart';
 import 'package:maltto/src/features/scripts/presentation/script_create_view_model.dart';
-import 'package:maltto/src/features/scripts/presentation/duo_toolbar_controller.dart';
 import 'package:maltto/src/features/scripts/presentation/script_list_components.dart';
 import 'package:maltto/src/features/scripts/presentation/script_list_view_model.dart';
 import 'package:maltto/src/features/scripts/presentation/script_navigation_actions.dart';
-import 'package:maltto/src/shared/design/app_tokens.dart';
 import 'package:maltto/src/infrastructure/stt/stt_models.dart';
+import 'package:maltto/src/shared/design/app_tokens.dart';
 
 final class ScriptListView extends StatefulWidget {
   const ScriptListView({
@@ -53,7 +53,7 @@ final class _ScriptListViewState extends State<ScriptListView> {
         onOpenCreate: _openCreateView,
         onVerticalToolbarChanged: _handleToolbarPlacementChanged,
       );
-      _loadDuoToolbarPlacement();
+      unawaited(_loadDuoToolbarPlacement());
     }
   }
 
