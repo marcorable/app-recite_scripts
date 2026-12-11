@@ -248,6 +248,7 @@ void main() {
       find.byKey(const Key('reading-completed-return-button')),
       findsOneWidget,
     );
+    _expectNoBoldDialogAction(tester);
   });
 
   testWidgets('첫 어절의 나가기도 확인 후 종료한다', (tester) async {
@@ -314,6 +315,7 @@ void main() {
       find.byKey(const Key('reading-exited-return-button')),
       findsOneWidget,
     );
+    _expectNoBoldDialogAction(tester);
     semantics.dispose();
   });
 
@@ -352,6 +354,7 @@ void main() {
     expect(find.text('2/2회를 이어서 낭독할까요?'), findsOneWidget);
     expect(find.text('듣는 중'), findsNothing);
     expect(repository.continueCallCount, 0);
+    _expectNoBoldDialogAction(tester);
 
     await tester.tap(
       find.byKey(const Key('reading-repetition-continue-button')),
@@ -738,3 +741,11 @@ ReadingSessionState _copyState(
   recognitionStatus: state.recognitionStatus,
   failure: failure ?? state.failure,
 );
+
+void _expectNoBoldDialogAction(WidgetTester tester) {
+  final actions = tester.widgetList<CupertinoDialogAction>(
+    find.byType(CupertinoDialogAction),
+  );
+  expect(actions, isNotEmpty);
+  expect(actions.where((action) => action.isDefaultAction), isEmpty);
+}

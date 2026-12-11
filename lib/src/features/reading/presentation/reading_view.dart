@@ -122,7 +122,6 @@ final class _ReadingViewState extends State<ReadingView>
                     ? 'reading-completed-return-button'
                     : 'reading-exited-return-button',
               ),
-              isDefaultAction: true,
               onPressed: () {
                 Navigator.of(context).pop();
                 _returnToList();
@@ -160,7 +159,6 @@ final class _ReadingViewState extends State<ReadingView>
             ),
             CupertinoDialogAction(
               key: const Key('reading-repetition-continue-button'),
-              isDefaultAction: true,
               onPressed: () => Navigator.of(context).pop(true),
               child: const Text('이어하기'),
             ),

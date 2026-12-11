@@ -189,7 +189,6 @@ final class _ScriptListViewState extends State<ScriptListView> {
         ),
         CupertinoDialogAction(
           key: const Key('permission-settings-button'),
-          isDefaultAction: true,
           onPressed: () async {
             Navigator.of(dialogContext).pop();
             await widget.openAppSettings?.call();

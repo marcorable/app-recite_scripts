@@ -165,6 +165,7 @@ void main() {
     await tester.tap(find.text('권한 확인 대본'));
     await tester.pumpAndSettle();
     expect(prepareCalls, 2);
+    _expectNoBoldDialogAction(tester);
     await tester.tap(find.byKey(const Key('permission-settings-button')));
     await tester.pumpAndSettle();
     expect(settingsCalls, 1);
@@ -781,4 +782,12 @@ final class _FakeDuoToolbarController implements DuoToolbarController {
     _onOpenCreate = null;
     _onVerticalToolbarChanged = null;
   }
+}
+
+void _expectNoBoldDialogAction(WidgetTester tester) {
+  final actions = tester.widgetList<CupertinoDialogAction>(
+    find.byType(CupertinoDialogAction),
+  );
+  expect(actions, isNotEmpty);
+  expect(actions.where((action) => action.isDefaultAction), isEmpty);
 }
