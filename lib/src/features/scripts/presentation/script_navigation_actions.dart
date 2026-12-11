@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:maltto/src/shared/design/app_tokens.dart';
 
-/// 상단 바 안의 버튼. Flutter가 [CupertinoNavigationBar]의 자기 버튼을
-/// 그리는 방식대로 여백 0, SDK 기본 최소 크기(44×44)로 둔다.
 final class ScriptNavigationBarButton extends StatelessWidget {
   const ScriptNavigationBarButton({
     required this.semanticLabel,
