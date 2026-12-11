@@ -1,31 +1,35 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:maltto/src/shared/design/app_tokens.dart';
 
-bool get usesExpandedNavigationActions =>
-    defaultTargetPlatform == TargetPlatform.android;
-
-final class ScriptNavigationActionBar extends StatelessWidget
-    implements PreferredSizeWidget {
-  const ScriptNavigationActionBar({
-    this.leading,
-    required this.trailing,
+/// 상단 바 안의 버튼. Flutter가 [CupertinoNavigationBar]의 자기 버튼을
+/// 그리는 방식대로 여백 0, SDK 기본 최소 크기(44×44)로 둔다.
+final class ScriptNavigationBarButton extends StatelessWidget {
+  const ScriptNavigationBarButton({
+    required this.semanticLabel,
+    required this.onPressed,
+    required this.child,
+    this.semanticHint,
     super.key,
   });
 
-  final Widget? leading;
-  final Widget trailing;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(AppTargets.preferred);
+  final String semanticLabel;
+  final String? semanticHint;
+  final VoidCallback? onPressed;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: AppTargets.preferred,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.small),
-        child: Row(children: [?leading, const Spacer(), trailing]),
+    return Semantics(
+      button: true,
+      enabled: onPressed != null,
+      label: semanticLabel,
+      hint: semanticHint,
+      onTap: onPressed,
+      excludeSemantics: true,
+      child: CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: onPressed,
+        child: child,
       ),
     );
   }

@@ -47,7 +47,7 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
 
   @override
   Widget build(BuildContext context) {
-    final cancelButton = ScriptNavigationButton(
+    final cancelButton = ScriptNavigationBarButton(
       key: const Key('script-create-cancel-button'),
       semanticLabel: '대본 추가 취소',
       onPressed: () => Navigator.of(context).pop(),
@@ -55,7 +55,7 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
     );
     final saveButton = AnimatedBuilder(
       animation: widget.viewModel,
-      builder: (context, child) => ScriptNavigationButton(
+      builder: (context, child) => ScriptNavigationBarButton(
         key: const Key('script-create-save-button'),
         semanticLabel: '대본 저장',
         onPressed: widget.viewModel.isSaving ? null : _save,
@@ -64,20 +64,12 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
             : const Text('저장'),
       ),
     );
-    final expandedActions = usesExpandedNavigationActions;
-
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
         automaticallyImplyLeading: false,
         middle: const Text('대본 추가'),
-        leading: expandedActions ? null : cancelButton,
-        trailing: expandedActions ? null : saveButton,
-        bottom: expandedActions
-            ? ScriptNavigationActionBar(
-                leading: cancelButton,
-                trailing: saveButton,
-              )
-            : null,
+        leading: cancelButton,
+        trailing: saveButton,
       ),
       child: SafeArea(
         child: AnimatedBuilder(
