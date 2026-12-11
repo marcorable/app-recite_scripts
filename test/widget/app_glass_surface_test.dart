@@ -12,8 +12,8 @@ void main() {
           widget is DecoratedBox &&
           widget.decoration ==
               const BoxDecoration(
-                borderRadius: AppRadii.toolbar,
-                boxShadow: AppShadows.glass,
+                borderRadius: AppRadius.radius18,
+                boxShadow: AppElevation.normal,
               ),
     );
     final clip = find.byType(ClipRRect);
@@ -23,18 +23,18 @@ void main() {
           widget is DecoratedBox &&
           widget.decoration ==
               BoxDecoration(
-                color: AppColors.canvas.withValues(alpha: .78),
+                color: AppColors.backgroundMaterialGlass,
                 border: Border.all(
-                  color: AppColors.glassBorder,
-                  width: AppStrokes.hairline,
+                  color: AppColors.strokeInversePrimary,
+                  width: AppStroke.hairline,
                 ),
-                borderRadius: AppRadii.toolbar,
+                borderRadius: AppRadius.radius18,
               ),
     );
 
     expect(outerSurface, findsOneWidget);
     expect(clip, findsOneWidget);
-    expect(tester.widget<ClipRRect>(clip).borderRadius, AppRadii.toolbar);
+    expect(tester.widget<ClipRRect>(clip).borderRadius, AppRadius.radius18);
     expect(find.ancestor(of: clip, matching: outerSurface), findsOneWidget);
     expect(find.ancestor(of: outerSurface, matching: clip), findsNothing);
     expect(find.ancestor(of: blur, matching: clip), findsOneWidget);
@@ -55,12 +55,12 @@ void main() {
           widget is DecoratedBox &&
           widget.decoration ==
               BoxDecoration(
-                color: AppColors.system,
+                color: AppColors.backgroundCommonSecondary,
                 border: Border.all(
-                  color: AppColors.separator,
-                  width: AppStrokes.hairline,
+                  color: AppColors.strokeCommonPrimary,
+                  width: AppStroke.hairline,
                 ),
-                borderRadius: AppRadii.toolbar,
+                borderRadius: AppRadius.radius18,
               ),
     );
     expect(surface, findsOneWidget);

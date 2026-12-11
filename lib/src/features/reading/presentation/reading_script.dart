@@ -77,7 +77,7 @@ final class _ReadingScriptState extends State<_ReadingScript> {
       } else {
         await _scrollController.animateTo(
           target,
-          duration: AppMotion.scroll,
+          duration: AppMotion.duration5,
           curve: Curves.easeInOut,
         );
       }
@@ -97,14 +97,14 @@ final class _ReadingScriptState extends State<_ReadingScript> {
       key: const Key('reading-script-scroll'),
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.large,
-        AppSpacing.extraLarge,
-        AppSpacing.large,
-        _moveBackSurfaceSize + AppSpacing.large,
+        AppSpacing.spacing16,
+        AppSpacing.spacing24,
+        AppSpacing.spacing16,
+        AppSize.controlMoveBack + AppSpacing.spacing16,
       ),
       child: Wrap(
-        spacing: AppSpacing.extraSmall,
-        runSpacing: AppSpacing.small,
+        spacing: AppSpacing.spacing04,
+        runSpacing: AppSpacing.spacing08,
         children: [
           for (var index = 0; index < widget.state.words.length; index++)
             _ReadingWord(
@@ -153,14 +153,14 @@ final class _ReadingWord extends StatelessWidget {
   Widget build(BuildContext context) {
     final readingStyle = CupertinoTheme.of(context).textTheme.textStyle
         .copyWith(
-          fontSize: 24,
-          height: 1.45,
+          fontSize: AppTypography.size24,
+          height: AppTypography.lineHeightReading,
           fontWeight: status == _ReadingWordStatus.pending
-              ? FontWeight.w400
-              : FontWeight.w600,
+              ? AppTypography.weightRegular
+              : AppTypography.weightSemibold,
           color: switch (status) {
-            _ReadingWordStatus.completed => CupertinoColors.systemIndigo,
-            _ReadingWordStatus.current => CupertinoColors.white,
+            _ReadingWordStatus.completed => AppColors.foregroundBrandPrimary,
+            _ReadingWordStatus.current => AppColors.foregroundInversePrimary,
             _ReadingWordStatus.pending => CupertinoColors.secondaryLabel,
           },
         );
@@ -175,17 +175,17 @@ final class _ReadingWord extends StatelessWidget {
       excludeSemantics: true,
       child: AnimatedContainer(
         key: isCurrent ? const Key('reading-current-word') : null,
-        duration: reduceMotion ? AppMotion.none : AppMotion.standard,
+        duration: reduceMotion ? AppMotion.duration0 : AppMotion.duration4,
         curve: Curves.easeInOut,
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.small,
-          vertical: AppSpacing.extraSmall,
+          horizontal: AppSpacing.spacing08,
+          vertical: AppSpacing.spacing04,
         ),
         decoration: BoxDecoration(
           color: status == _ReadingWordStatus.current
-              ? CupertinoColors.systemIndigo
+              ? AppColors.backgroundBrandPrimary
               : CupertinoColors.systemBackground.withValues(alpha: 0),
-          borderRadius: AppRadii.pill,
+          borderRadius: AppRadius.full,
         ),
         child: Text(text, style: readingStyle),
       ),

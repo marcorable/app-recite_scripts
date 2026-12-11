@@ -26,7 +26,7 @@ void main() {
     expect(CupertinoTheme.of(context).brightness, Brightness.light);
     expect(
       CupertinoTheme.of(context).scaffoldBackgroundColor,
-      AppColors.canvas,
+      AppColors.backgroundCommonPrimary,
     );
   });
 

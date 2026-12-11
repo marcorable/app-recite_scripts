@@ -56,9 +56,12 @@ final class ScriptNavigationButton extends StatelessWidget {
       onTap: onPressed,
       excludeSemantics: true,
       child: ConstrainedBox(
-        constraints: AppTargets.preferredConstraints,
+        constraints: const BoxConstraints(
+          minWidth: AppSize.targetPreferred,
+          minHeight: AppSize.targetPreferred,
+        ),
         child: CupertinoButton(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.medium),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.spacing12),
           onPressed: onPressed,
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -85,7 +88,7 @@ final class ScriptNavigationActionOverlay extends StatelessWidget {
       child: Align(
         alignment: AlignmentDirectional.topEnd,
         child: Padding(
-          padding: const EdgeInsetsDirectional.only(end: AppSpacing.large),
+          padding: const EdgeInsetsDirectional.only(end: AppSpacing.spacing16),
           child: trailing,
         ),
       ),

@@ -119,7 +119,7 @@ final class _StartupViewState extends State<StartupView>
       debugShowCheckedModeBanner: false,
       theme: const CupertinoThemeData(
         brightness: Brightness.light,
-        scaffoldBackgroundColor: AppColors.canvas,
+        scaffoldBackgroundColor: AppColors.backgroundCommonPrimary,
       ),
       home: CupertinoPageScaffold(
         child: Center(
@@ -128,7 +128,7 @@ final class _StartupViewState extends State<StartupView>
               animation: _controller,
               builder: (context, child) => CustomPaint(
                 key: const Key('startup-logo'),
-                size: const Size.square(256),
+                size: const Size.square(AppSize.logo),
                 painter: _StartupLogoPainter(progress: _controller.value),
               ),
             ),
@@ -162,7 +162,7 @@ final class _StartupLogoPainter extends CustomPainter {
       _selectionRect.right,
     );
 
-    _paintWordmark(canvas, AppColors.brand);
+    _paintWordmark(canvas, AppColors.foregroundBrandPrimary);
     canvas.save();
     canvas.clipRect(
       Rect.fromLTRB(
@@ -172,7 +172,10 @@ final class _StartupLogoPainter extends CustomPainter {
         _selectionRect.bottom,
       ),
     );
-    canvas.drawRect(_selectionRect, Paint()..color = AppColors.brand);
+    canvas.drawRect(
+      _selectionRect,
+      Paint()..color = AppColors.backgroundBrandPrimary,
+    );
     _paintWordmark(canvas, CupertinoColors.white);
     canvas.restore();
 
@@ -213,7 +216,7 @@ final class _StartupLogoPainter extends CustomPainter {
       ..lineTo(x + 7, 95.5)
       ..lineTo(x, 95.5)
       ..close();
-    canvas.drawPath(path, Paint()..color = AppColors.primaryText);
+    canvas.drawPath(path, Paint()..color = AppColors.foregroundCommonStrong);
     canvas.drawPath(
       path,
       Paint()

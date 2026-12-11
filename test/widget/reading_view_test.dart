@@ -166,8 +166,8 @@ void main() {
       expect(
         background.decoration,
         const BoxDecoration(
-          color: AppColors.selectionSoft,
-          borderRadius: AppRadii.pill,
+          color: AppColors.backgroundBrandWeak,
+          borderRadius: AppRadius.full,
         ),
       );
     }
@@ -178,7 +178,11 @@ void main() {
       tester.widget<Icon>(iconFinder),
       isA<Icon>()
           .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
-          .having((icon) => icon.color, 'color', AppColors.brand),
+          .having(
+            (icon) => icon.color,
+            'color',
+            AppColors.foregroundBrandPrimary,
+          ),
     );
 
     repository.emit(_state(currentWordIndex: 0));
@@ -189,7 +193,11 @@ void main() {
       tester.widget<Icon>(iconFinder),
       isA<Icon>()
           .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
-          .having((icon) => icon.color, 'color', AppColors.placeholder),
+          .having(
+            (icon) => icon.color,
+            'color',
+            AppColors.foregroundCommonQuaternary,
+          ),
     );
     expect(find.byIcon(CupertinoIcons.slash_circle_fill), findsNothing);
     final button = tester.widget<CupertinoButton>(

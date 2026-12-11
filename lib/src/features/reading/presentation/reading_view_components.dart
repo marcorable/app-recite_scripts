@@ -1,8 +1,5 @@
 part of 'reading_view.dart';
 
-const double _moveBackSurfaceSize = 68;
-const double _recognitionIconSize = 18;
-
 final class _RunningSession extends StatelessWidget {
   const _RunningSession({
     required this.state,
@@ -27,8 +24,8 @@ final class _RunningSession extends StatelessWidget {
           ],
         ),
         Positioned(
-          right: AppSpacing.large,
-          bottom: AppSpacing.large,
+          right: AppSpacing.spacing16,
+          bottom: AppSpacing.spacing16,
           child: _MoveBackAction(
             canMoveBack: (state.currentWordIndex ?? 0) > 0,
             onMoveBack: onMoveBack,
@@ -56,7 +53,7 @@ final class _ReadingStatus extends StatelessWidget {
     final defaultStyle = DefaultTextStyle.of(context).style;
     final statusStyle = defaultStyle.merge(
       CupertinoTheme.of(context).textTheme.textStyle
-          .copyWith(fontWeight: FontWeight.w600),
+          .copyWith(fontWeight: AppTypography.weightSemibold),
     );
     final elapsedStyle = defaultStyle.merge(
       CupertinoTheme.of(context).textTheme.textStyle
@@ -91,12 +88,12 @@ final class _ReadingStatus extends StatelessWidget {
         children: [
           Icon(
             isListening ? CupertinoIcons.mic_fill : CupertinoIcons.mic,
-            size: _recognitionIconSize,
+            size: AppSize.iconSmall,
             color: isListening
-                ? AppColors.brand
+                ? AppColors.foregroundBrandPrimary
                 : CupertinoColors.secondaryLabel,
           ),
-          const SizedBox(width: AppSpacing.small),
+          const SizedBox(width: AppSpacing.spacing08),
           Flexible(child: Text(recognitionText, style: statusStyle)),
         ],
       ),
@@ -106,22 +103,24 @@ final class _ReadingStatus extends StatelessWidget {
       children: [
         if (state.showsRepetition) ...[
           repetitionStatus,
-          const SizedBox(width: AppSpacing.medium),
+          const SizedBox(width: AppSpacing.spacing12),
         ],
         elapsedStatus,
       ],
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.large,
-        AppSpacing.medium,
-        AppSpacing.large,
-        AppSpacing.small,
+        AppSpacing.spacing16,
+        AppSpacing.spacing12,
+        AppSpacing.spacing16,
+        AppSpacing.spacing08,
       ),
       child: AppGlassSurface(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.large),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.spacing16),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 52),
+          constraints: const BoxConstraints(
+            minHeight: AppSize.controlStatusBar,
+          ),
           child: LayoutBuilder(
             builder: (context, constraints) {
               final textScaler = MediaQuery.textScalerOf(context);
@@ -140,17 +139,17 @@ final class _ReadingStatus extends StatelessWidget {
 
               final requiredWidth =
                   (showsRecognition
-                      ? _recognitionIconSize +
-                            AppSpacing.small +
+                      ? AppSize.iconSmall +
+                            AppSpacing.spacing08 +
                             textWidth(recognitionText, statusStyle) +
-                            AppSpacing.medium
+                            AppSpacing.spacing12
                       : 0) +
                   (state.showsRepetition
                       ? textWidth(repetitionText, statusStyle) +
-                            AppSpacing.medium
+                            AppSpacing.spacing12
                       : 0) +
                   textWidth(elapsedText, elapsedStyle) +
-                  AppSpacing.small;
+                  AppSpacing.spacing08;
               if (requiredWidth > constraints.maxWidth) {
                 return Column(
                   key: const Key('reading-status-stacked'),
@@ -163,13 +162,13 @@ final class _ReadingStatus extends StatelessWidget {
                       ),
                     if (state.showsRepetition) ...[
                       if (showsRecognition)
-                        const SizedBox(height: AppSpacing.small),
+                        const SizedBox(height: AppSpacing.spacing08),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: repetitionStatus,
                       ),
                     ],
-                    const SizedBox(height: AppSpacing.small),
+                    const SizedBox(height: AppSpacing.spacing08),
                     Align(
                       alignment: Alignment.centerRight,
                       child: elapsedStatus,
@@ -201,9 +200,9 @@ final class _MoveBackAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
-      dimension: _moveBackSurfaceSize,
+      dimension: AppSize.controlMoveBack,
       child: AppGlassSurface(
-        padding: const EdgeInsets.all(AppSpacing.small),
+        padding: const EdgeInsets.all(AppSpacing.spacing08),
         child: Semantics(
           button: true,
           enabled: canMoveBack,
@@ -211,12 +210,15 @@ final class _MoveBackAction extends StatelessWidget {
           label: canMoveBack ? '한 어절 뒤로' : '한 어절 뒤로, 첫 어절에서는 더 이상 이동할 수 없음',
           excludeSemantics: true,
           child: ConstrainedBox(
-            constraints: const BoxConstraints.tightFor(width: 52, height: 52),
+            constraints: const BoxConstraints.tightFor(
+              width: AppSize.controlStatusBar,
+              height: AppSize.controlStatusBar,
+            ),
             child: DecoratedBox(
               key: const Key('reading-move-back-action-background'),
               decoration: const BoxDecoration(
-                color: AppColors.selectionSoft,
-                borderRadius: AppRadii.pill,
+                color: AppColors.backgroundBrandWeak,
+                borderRadius: AppRadius.full,
               ),
               child: CupertinoButton(
                 key: const Key('reading-move-back-button'),
@@ -225,7 +227,9 @@ final class _MoveBackAction extends StatelessWidget {
                 child: Icon(
                   CupertinoIcons.arrow_uturn_left,
                   key: const Key('reading-move-back-icon'),
-                  color: canMoveBack ? AppColors.brand : AppColors.placeholder,
+                  color: canMoveBack
+                      ? AppColors.foregroundBrandPrimary
+                      : AppColors.foregroundCommonQuaternary,
                 ),
               ),
             ),

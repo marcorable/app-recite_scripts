@@ -16,15 +16,18 @@ final class AppSheetAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-    constraints: AppTargets.preferredConstraints,
+    constraints: const BoxConstraints(
+      minWidth: AppSize.targetPreferred,
+      minHeight: AppSize.targetPreferred,
+    ),
     child: primary
         ? CupertinoButton.filled(onPressed: onPressed, child: Text(label))
         : CupertinoButton(
-            color: AppColors.system,
+            color: AppColors.backgroundCommonSecondary,
             onPressed: onPressed,
             child: Text(
               label,
-              style: const TextStyle(color: AppColors.primaryText),
+              style: const TextStyle(color: AppColors.foregroundCommonStrong),
             ),
           ),
   );
@@ -33,7 +36,7 @@ final class AppSheetAction extends StatelessWidget {
 final class AppGlassSurface extends StatelessWidget {
   const AppGlassSurface({
     required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.medium),
+    this.padding = const EdgeInsets.all(AppSpacing.spacing12),
     super.key,
   });
   final Widget child;
@@ -45,15 +48,15 @@ final class AppGlassSurface extends StatelessWidget {
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         color: reduceTransparency
-            ? AppColors.system
-            : AppColors.canvas.withValues(alpha: .78),
+            ? AppColors.backgroundCommonSecondary
+            : AppColors.backgroundMaterialGlass,
         border: Border.all(
           color: reduceTransparency
-              ? AppColors.separator
-              : AppColors.glassBorder,
-          width: AppStrokes.hairline,
+              ? AppColors.strokeCommonPrimary
+              : AppColors.strokeInversePrimary,
+          width: AppStroke.hairline,
         ),
-        borderRadius: AppRadii.toolbar,
+        borderRadius: AppRadius.radius18,
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -61,13 +64,16 @@ final class AppGlassSurface extends StatelessWidget {
         ? surface
         : DecoratedBox(
             decoration: const BoxDecoration(
-              borderRadius: AppRadii.toolbar,
-              boxShadow: AppShadows.glass,
+              borderRadius: AppRadius.radius18,
+              boxShadow: AppElevation.normal,
             ),
             child: ClipRRect(
-              borderRadius: AppRadii.toolbar,
+              borderRadius: AppRadius.radius18,
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                filter: ImageFilter.blur(
+                  sigmaX: AppBlur.glass,
+                  sigmaY: AppBlur.glass,
+                ),
                 child: surface,
               ),
             ),

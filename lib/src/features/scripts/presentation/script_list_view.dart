@@ -142,14 +142,15 @@ final class _ScriptListViewState extends State<ScriptListView> {
       }
       final result = await showCupertinoModalPopup<ReadingSetupResult>(
         context: context,
-        barrierColor: AppColors.sheetOverlay,
+        barrierColor: AppColors.backgroundOverlayPrimary,
         builder: (sheetContext) => Align(
           alignment: Alignment.bottomCenter,
           child: SizedBox(
             width: double.infinity,
-            height: MediaQuery.sizeOf(sheetContext).height.clamp(0, 520),
+            height: MediaQuery.sizeOf(sheetContext).height
+                .clamp(0, AppSize.sheetMaxHeight),
             child: ClipRRect(
-              borderRadius: AppRadii.sheet,
+              borderRadius: AppRadius.radius20,
               child: widget.readingSetupBuilder(script),
             ),
           ),
@@ -267,13 +268,13 @@ final class _ScriptListViewState extends State<ScriptListView> {
       onPressed: _openCreateView,
       contentOffset: const Offset(
         0,
-        -(AppTargets.preferred - kMinInteractiveDimensionCupertino) / 2,
+        -(AppSize.targetPreferred - kMinInteractiveDimensionCupertino) / 2,
       ),
       child: const Text('추가'),
     );
 
     return CupertinoPageScaffold(
-      backgroundColor: AppColors.canvas,
+      backgroundColor: AppColors.backgroundCommonPrimary,
       child: Stack(
         children: [
           AnimatedBuilder(
@@ -300,7 +301,7 @@ final class _ScriptListViewState extends State<ScriptListView> {
                   else
                     SliverPadding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.large,
+                        vertical: AppSpacing.spacing16,
                       ),
                       sliver: SliverSafeArea(
                         left: false,

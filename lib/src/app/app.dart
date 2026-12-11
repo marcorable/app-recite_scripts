@@ -48,8 +48,8 @@ final class _MalttoAppState extends State<MalttoApp> {
       title: '말또',
       theme: const CupertinoThemeData(
         brightness: Brightness.light,
-        primaryColor: AppColors.brand,
-        scaffoldBackgroundColor: AppColors.canvas,
+        primaryColor: AppColors.foregroundBrandPrimary,
+        scaffoldBackgroundColor: AppColors.backgroundCommonPrimary,
       ),
       home: ScriptListView(
         viewModel: widget.scriptListViewModel,

@@ -77,10 +77,10 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
           builder: (context, child) {
             return ListView(
               padding: const EdgeInsets.fromLTRB(
-                AppSpacing.large,
-                AppSpacing.extraLarge,
-                AppSpacing.large,
-                AppSpacing.section,
+                AppSpacing.spacing16,
+                AppSpacing.spacing24,
+                AppSpacing.spacing16,
+                AppSpacing.spacing32,
               ),
               children: [
                 _FieldLabel(
@@ -95,14 +95,14 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
                       placeholder: '제목을 입력하세요',
                       textInputAction: TextInputAction.next,
                       onSubmitted: (_) => _bodyFocusNode.requestFocus(),
-                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      padding: const EdgeInsets.all(AppSpacing.spacing12),
                       clearButtonMode: OverlayVisibilityMode.editing,
                     ),
                   ),
                 ),
                 if (widget.viewModel.titleError case final error?)
                   _ValidationMessage(message: error),
-                const SizedBox(height: AppSpacing.extraLarge),
+                const SizedBox(height: AppSpacing.spacing24),
                 _FieldLabel(
                   label: '본문',
                   child: Semantics(
@@ -117,14 +117,14 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
                       maxLines: null,
                       keyboardType: TextInputType.multiline,
                       textInputAction: TextInputAction.newline,
-                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      padding: const EdgeInsets.all(AppSpacing.spacing12),
                     ),
                   ),
                 ),
                 if (widget.viewModel.bodyError case final error?)
                   _ValidationMessage(message: error),
                 if (widget.viewModel.saveError case final error?) ...[
-                  const SizedBox(height: AppSpacing.extraLarge),
+                  const SizedBox(height: AppSpacing.spacing24),
                   Semantics(
                     liveRegion: true,
                     child: _ValidationMessage(message: error),
@@ -154,7 +154,7 @@ final class _FieldLabel extends StatelessWidget {
           label,
           style: const TextStyle(color: CupertinoColors.secondaryLabel),
         ),
-        const SizedBox(height: AppSpacing.small),
+        const SizedBox(height: AppSpacing.spacing08),
         child,
       ],
     );
@@ -169,10 +169,12 @@ final class _ValidationMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.small),
+      padding: const EdgeInsets.only(top: AppSpacing.spacing08),
       child: Text(
         message,
-        style: const TextStyle(color: CupertinoColors.systemRed),
+        style: const TextStyle(
+          color: AppColors.foregroundAccentNegativePrimary,
+        ),
       ),
     );
   }
