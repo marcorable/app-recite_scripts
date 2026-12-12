@@ -11,7 +11,7 @@ final class ScriptEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.extraLarge),
+        padding: const EdgeInsets.all(AppSpacing.s24),
         child: Semantics(
           container: true,
           label: '저장된 대본 없음',
@@ -19,9 +19,12 @@ final class ScriptEmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('저장된 대본이 없습니다.', textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.extraLarge),
+              const SizedBox(height: AppSpacing.s24),
               ConstrainedBox(
-                constraints: AppTargets.preferredConstraints,
+                constraints: const BoxConstraints(
+                  minWidth: AppSize.targetPreferred,
+                  minHeight: AppSize.targetPreferred,
+                ),
                 child: CupertinoButton.filled(
                   onPressed: onAdd,
                   child: const Text('대본 추가'),
@@ -44,14 +47,17 @@ final class ScriptLoadError extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.extraLarge),
+        padding: const EdgeInsets.all(AppSpacing.s24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('대본을 불러오지 못했습니다.', textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.extraLarge),
+            const SizedBox(height: AppSpacing.s24),
             ConstrainedBox(
-              constraints: AppTargets.preferredConstraints,
+              constraints: const BoxConstraints(
+                minWidth: AppSize.targetPreferred,
+                minHeight: AppSize.targetPreferred,
+              ),
               child: CupertinoButton.filled(
                 onPressed: onRetry,
                 child: const Text('다시 시도'),
@@ -81,7 +87,7 @@ final class ScriptListTile extends StatelessWidget {
     final separatorHeight = 1 / MediaQuery.devicePixelRatioOf(context);
     return DecoratedBox(
       key: ValueKey('script-list-tile-${script.id}'),
-      decoration: const BoxDecoration(color: AppColors.canvas),
+      decoration: const BoxDecoration(color: AppColors.backgroundCommonPrimary),
       child: Column(
         children: [
           Semantics(
@@ -90,15 +96,15 @@ final class ScriptListTile extends StatelessWidget {
             label: '대본 제목, ${script.title}',
             child: Padding(
               padding: const EdgeInsets.only(
-                left: AppSpacing.large,
-                right: AppSpacing.small,
+                left: AppSpacing.s16,
+                right: AppSpacing.s08,
               ),
               child: Row(
                 children: [
                   Expanded(
                     child: CupertinoButton(
                       padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.large,
+                        vertical: AppSpacing.s16,
                       ),
                       alignment: Alignment.centerLeft,
                       onPressed: onSelected,
@@ -110,9 +116,9 @@ final class ScriptListTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.small),
+                  const SizedBox(width: AppSpacing.s08),
                   SizedBox.square(
-                    dimension: AppTargets.preferred,
+                    dimension: AppSize.targetPreferred,
                     child: CupertinoButton(
                       padding: EdgeInsets.zero,
                       onPressed: onDelete,
@@ -122,7 +128,7 @@ final class ScriptListTile extends StatelessWidget {
                         excludeSemantics: true,
                         child: const Icon(
                           CupertinoIcons.delete,
-                          color: AppColors.destructive,
+                          color: AppColors.foregroundAccentNegativePrimary,
                         ),
                       ),
                     ),
@@ -134,8 +140,8 @@ final class ScriptListTile extends StatelessWidget {
           Container(
             key: ValueKey('script-list-divider-${script.id}'),
             height: separatorHeight,
-            margin: const EdgeInsets.only(left: AppSpacing.large),
-            color: AppColors.separator,
+            margin: const EdgeInsets.only(left: AppSpacing.s16),
+            color: AppColors.strokeCommonPrimary,
           ),
         ],
       ),

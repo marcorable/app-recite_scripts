@@ -47,7 +47,7 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
 
   @override
   Widget build(BuildContext context) {
-    final cancelButton = ScriptNavigationButton(
+    final cancelButton = ScriptNavigationBarButton(
       key: const Key('script-create-cancel-button'),
       semanticLabel: '대본 추가 취소',
       onPressed: () => Navigator.of(context).pop(),
@@ -55,7 +55,7 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
     );
     final saveButton = AnimatedBuilder(
       animation: widget.viewModel,
-      builder: (context, child) => ScriptNavigationButton(
+      builder: (context, child) => ScriptNavigationBarButton(
         key: const Key('script-create-save-button'),
         semanticLabel: '대본 저장',
         onPressed: widget.viewModel.isSaving ? null : _save,
@@ -64,20 +64,12 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
             : const Text('저장'),
       ),
     );
-    final expandedActions = usesExpandedNavigationActions;
-
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
         automaticallyImplyLeading: false,
         middle: const Text('대본 추가'),
-        leading: expandedActions ? null : cancelButton,
-        trailing: expandedActions ? null : saveButton,
-        bottom: expandedActions
-            ? ScriptNavigationActionBar(
-                leading: cancelButton,
-                trailing: saveButton,
-              )
-            : null,
+        leading: cancelButton,
+        trailing: saveButton,
       ),
       child: SafeArea(
         child: AnimatedBuilder(
@@ -85,10 +77,10 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
           builder: (context, child) {
             return ListView(
               padding: const EdgeInsets.fromLTRB(
-                AppSpacing.large,
-                AppSpacing.extraLarge,
-                AppSpacing.large,
-                AppSpacing.section,
+                AppSpacing.s16,
+                AppSpacing.s24,
+                AppSpacing.s16,
+                AppSpacing.s32,
               ),
               children: [
                 _FieldLabel(
@@ -103,14 +95,14 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
                       placeholder: '제목을 입력하세요',
                       textInputAction: TextInputAction.next,
                       onSubmitted: (_) => _bodyFocusNode.requestFocus(),
-                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      padding: const EdgeInsets.all(AppSpacing.s12),
                       clearButtonMode: OverlayVisibilityMode.editing,
                     ),
                   ),
                 ),
                 if (widget.viewModel.titleError case final error?)
                   _ValidationMessage(message: error),
-                const SizedBox(height: AppSpacing.extraLarge),
+                const SizedBox(height: AppSpacing.s24),
                 _FieldLabel(
                   label: '본문',
                   child: Semantics(
@@ -125,14 +117,14 @@ final class _ScriptCreateViewState extends State<ScriptCreateView> {
                       maxLines: null,
                       keyboardType: TextInputType.multiline,
                       textInputAction: TextInputAction.newline,
-                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      padding: const EdgeInsets.all(AppSpacing.s12),
                     ),
                   ),
                 ),
                 if (widget.viewModel.bodyError case final error?)
                   _ValidationMessage(message: error),
                 if (widget.viewModel.saveError case final error?) ...[
-                  const SizedBox(height: AppSpacing.extraLarge),
+                  const SizedBox(height: AppSpacing.s24),
                   Semantics(
                     liveRegion: true,
                     child: _ValidationMessage(message: error),
@@ -162,7 +154,7 @@ final class _FieldLabel extends StatelessWidget {
           label,
           style: const TextStyle(color: CupertinoColors.secondaryLabel),
         ),
-        const SizedBox(height: AppSpacing.small),
+        const SizedBox(height: AppSpacing.s08),
         child,
       ],
     );
@@ -177,10 +169,12 @@ final class _ValidationMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.small),
+      padding: const EdgeInsets.only(top: AppSpacing.s08),
       child: Text(
         message,
-        style: const TextStyle(color: CupertinoColors.systemRed),
+        style: const TextStyle(
+          color: AppColors.foregroundAccentNegativePrimary,
+        ),
       ),
     );
   }

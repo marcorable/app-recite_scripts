@@ -26,7 +26,7 @@ void main() {
     expect(CupertinoTheme.of(context).brightness, Brightness.light);
     expect(
       CupertinoTheme.of(context).scaffoldBackgroundColor,
-      AppColors.canvas,
+      AppColors.backgroundCommonPrimary,
     );
   });
 
@@ -165,6 +165,7 @@ void main() {
     await tester.tap(find.text('권한 확인 대본'));
     await tester.pumpAndSettle();
     expect(prepareCalls, 2);
+    _expectNoBoldDialogAction(tester);
     await tester.tap(find.byKey(const Key('permission-settings-button')));
     await tester.pumpAndSettle();
     expect(settingsCalls, 1);
@@ -442,26 +443,52 @@ void main() {
     );
   });
 
-  testWidgets('Android 추가 화면 내비게이션 조작의 터치 영역이 48 이상이다', (tester) async {
+  testWidgets('iOS와 Android 모두 추가 화면의 취소·저장이 상단 바 안의 같은 자리에 있다', (
+    tester,
+  ) async {
     final originalPlatform = debugDefaultTargetPlatformOverride;
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final buttonRects = <TargetPlatform, List<Rect>>{};
     try {
-      await tester.pumpWidget(_buildApp(_WidgetScriptRepository()));
-      await tester.pumpAndSettle();
+      for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+        debugDefaultTargetPlatformOverride = platform;
+        await tester.pumpWidget(_buildApp(_WidgetScriptRepository()));
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('script-list-add-button')));
-      await tester.pumpAndSettle();
-      for (final key in [
-        const Key('script-create-cancel-button'),
-        const Key('script-create-save-button'),
-      ]) {
-        final button = find.byKey(key);
-        expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
-        expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
+        await tester.tap(find.byKey(const Key('script-list-add-button')));
+        await tester.pumpAndSettle();
+
+        final barRect = tester.getRect(find.byType(CupertinoNavigationBar));
+        final rects = <Rect>[];
+        for (final key in [
+          const Key('script-create-cancel-button'),
+          const Key('script-create-save-button'),
+        ]) {
+          final button = find.descendant(
+            of: find.byType(CupertinoNavigationBar),
+            matching: find.byKey(key),
+          );
+          expect(button, findsOneWidget);
+          final rect = tester.getRect(button);
+          expect(rect.width, greaterThanOrEqualTo(44));
+          expect(rect.height, greaterThanOrEqualTo(44));
+          expect(rect.top, greaterThanOrEqualTo(barRect.top));
+          expect(rect.bottom, lessThanOrEqualTo(barRect.bottom));
+          rects.add(rect);
+        }
+        expect(barRect.height, kMinInteractiveDimensionCupertino);
+        buttonRects[platform] = rects;
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
       }
     } finally {
       debugDefaultTargetPlatformOverride = originalPlatform;
     }
+
+    expect(
+      buttonRects[TargetPlatform.android],
+      buttonRects[TargetPlatform.iOS],
+    );
   });
 
   testWidgets('Android 큰 글씨에서도 우측 상단 추가 버튼이 잘리지 않는다', (tester) async {
@@ -755,4 +782,12 @@ final class _FakeDuoToolbarController implements DuoToolbarController {
     _onOpenCreate = null;
     _onVerticalToolbarChanged = null;
   }
+}
+
+void _expectNoBoldDialogAction(WidgetTester tester) {
+  final actions = tester.widgetList<CupertinoDialogAction>(
+    find.byType(CupertinoDialogAction),
+  );
+  expect(actions, isNotEmpty);
+  expect(actions.where((action) => action.isDefaultAction), isEmpty);
 }

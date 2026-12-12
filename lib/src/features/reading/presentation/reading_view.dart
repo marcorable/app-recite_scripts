@@ -122,7 +122,6 @@ final class _ReadingViewState extends State<ReadingView>
                     ? 'reading-completed-return-button'
                     : 'reading-exited-return-button',
               ),
-              isDefaultAction: true,
               onPressed: () {
                 Navigator.of(context).pop();
                 _returnToList();
@@ -160,7 +159,6 @@ final class _ReadingViewState extends State<ReadingView>
             ),
             CupertinoDialogAction(
               key: const Key('reading-repetition-continue-button'),
-              isDefaultAction: true,
               onPressed: () => Navigator.of(context).pop(true),
               child: const Text('이어하기'),
             ),
@@ -255,21 +253,13 @@ final class _ReadingViewState extends State<ReadingView>
   Widget build(BuildContext context) {
     final reduceMotion =
         MediaQuery.disableAnimationsOf(context) || _platformReduceMotion;
-    final leaveButton = Semantics(
-      button: true,
-      label: '낭독 나가기',
-      hint: '낭독 종료 확인창을 엽니다',
-      onTap: () => unawaited(_requestLeave()),
-      excludeSemantics: true,
-      child: CupertinoButton(
-        key: const Key('reading-leave-button'),
-        padding: EdgeInsets.zero,
-        minimumSize: const Size.square(AppTargets.preferred),
-        onPressed: _requestLeave,
-        child: const Icon(CupertinoIcons.back),
-      ),
+    final leaveButton = ScriptNavigationBarButton(
+      key: const Key('reading-leave-button'),
+      semanticLabel: '낭독 나가기',
+      semanticHint: '낭독 종료 확인창을 엽니다',
+      onPressed: () => unawaited(_requestLeave()),
+      child: const Icon(CupertinoIcons.back),
     );
-    final expandedNavigationAction = usesExpandedNavigationActions;
     return PopScope<void>(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -278,14 +268,8 @@ final class _ReadingViewState extends State<ReadingView>
       child: CupertinoPageScaffold(
         navigationBar: CupertinoNavigationBar(
           automaticallyImplyLeading: false,
-          leading: expandedNavigationAction ? null : leaveButton,
+          leading: leaveButton,
           middle: Text(widget.viewModel.state.scriptTitle),
-          bottom: expandedNavigationAction
-              ? ScriptNavigationActionBar(
-                  leading: leaveButton,
-                  trailing: const SizedBox.shrink(),
-                )
-              : null,
         ),
         child: SafeArea(
           child: AnimatedBuilder(

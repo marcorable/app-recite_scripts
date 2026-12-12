@@ -166,8 +166,8 @@ void main() {
       expect(
         background.decoration,
         const BoxDecoration(
-          color: AppColors.selectionSoft,
-          borderRadius: AppRadii.pill,
+          color: AppColors.backgroundBrandWeak,
+          borderRadius: AppRadius.full,
         ),
       );
     }
@@ -178,7 +178,11 @@ void main() {
       tester.widget<Icon>(iconFinder),
       isA<Icon>()
           .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
-          .having((icon) => icon.color, 'color', AppColors.brand),
+          .having(
+            (icon) => icon.color,
+            'color',
+            AppColors.foregroundBrandPrimary,
+          ),
     );
 
     repository.emit(_state(currentWordIndex: 0));
@@ -189,7 +193,11 @@ void main() {
       tester.widget<Icon>(iconFinder),
       isA<Icon>()
           .having((icon) => icon.icon, 'icon', CupertinoIcons.arrow_uturn_left)
-          .having((icon) => icon.color, 'color', AppColors.placeholder),
+          .having(
+            (icon) => icon.color,
+            'color',
+            AppColors.foregroundCommonQuaternary,
+          ),
     );
     expect(find.byIcon(CupertinoIcons.slash_circle_fill), findsNothing);
     final button = tester.widget<CupertinoButton>(
@@ -248,6 +256,7 @@ void main() {
       find.byKey(const Key('reading-completed-return-button')),
       findsOneWidget,
     );
+    _expectNoBoldDialogAction(tester);
   });
 
   testWidgets('첫 어절의 나가기도 확인 후 종료한다', (tester) async {
@@ -314,6 +323,7 @@ void main() {
       find.byKey(const Key('reading-exited-return-button')),
       findsOneWidget,
     );
+    _expectNoBoldDialogAction(tester);
     semantics.dispose();
   });
 
@@ -352,6 +362,7 @@ void main() {
     expect(find.text('2/2회를 이어서 낭독할까요?'), findsOneWidget);
     expect(find.text('듣는 중'), findsNothing);
     expect(repository.continueCallCount, 0);
+    _expectNoBoldDialogAction(tester);
 
     await tester.tap(
       find.byKey(const Key('reading-repetition-continue-button')),
@@ -453,35 +464,63 @@ void main() {
     expect(scroll.controller?.offset, greaterThan(0));
   });
 
-  testWidgets('Accessibility XL에서도 현재 어절과 하단 조작의 최소 크기를 유지한다', (tester) async {
+  testWidgets('iOS와 Android 모두 나가기 버튼이 상단 바 안의 같은 자리에 있다', (tester) async {
     final originalPlatform = debugDefaultTargetPlatformOverride;
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final buttonRects = <TargetPlatform, Rect>{};
     try {
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final repository = _ReadingRepository(_state(currentWordIndex: 2));
-      await _pumpView(tester, repository);
+      for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+        debugDefaultTargetPlatformOverride = platform;
+        final repository = _ReadingRepository(_state(currentWordIndex: 2));
+        await _pumpView(tester, repository);
 
-      expect(tester.takeException(), isNull);
-      expect(find.byKey(const Key('reading-current-word')), findsOneWidget);
-      expect(
-        tester
-            .getSize(find.byKey(const Key('reading-move-back-button')))
-            .height,
-        greaterThanOrEqualTo(48),
-      );
-      expect(
-        tester.getSize(find.byKey(const Key('reading-leave-button'))).height,
-        greaterThanOrEqualTo(48),
-      );
-      final moveBackRect = tester.getRect(
-        find.byKey(const Key('reading-move-back-button')),
-      );
-      expect(moveBackRect.right, greaterThan(700));
-      expect(moveBackRect.bottom, greaterThan(500));
+        final barRect = tester.getRect(find.byType(CupertinoNavigationBar));
+        final button = find.descendant(
+          of: find.byType(CupertinoNavigationBar),
+          matching: find.byKey(const Key('reading-leave-button')),
+        );
+        expect(button, findsOneWidget);
+        final rect = tester.getRect(button);
+        expect(rect.width, greaterThanOrEqualTo(44));
+        expect(rect.height, greaterThanOrEqualTo(44));
+        expect(rect.top, greaterThanOrEqualTo(barRect.top));
+        expect(rect.bottom, lessThanOrEqualTo(barRect.bottom));
+        expect(barRect.height, kMinInteractiveDimensionCupertino);
+        buttonRects[platform] = rect;
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      }
     } finally {
       debugDefaultTargetPlatformOverride = originalPlatform;
     }
+
+    expect(
+      buttonRects[TargetPlatform.android],
+      buttonRects[TargetPlatform.iOS],
+    );
+  });
+
+  testWidgets('Accessibility XL에서도 현재 어절과 하단 조작의 최소 크기를 유지한다', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final repository = _ReadingRepository(_state(currentWordIndex: 2));
+    await _pumpView(tester, repository);
+
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('reading-current-word')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const Key('reading-move-back-button'))).height,
+      greaterThanOrEqualTo(48),
+    );
+    expect(
+      tester.getSize(find.byKey(const Key('reading-leave-button'))).height,
+      greaterThanOrEqualTo(44),
+    );
+    final moveBackRect = tester.getRect(
+      find.byKey(const Key('reading-move-back-button')),
+    );
+    expect(moveBackRect.right, greaterThan(700));
+    expect(moveBackRect.bottom, greaterThan(500));
   });
 
   testWidgets('좁은 화면의 큰 글씨에서는 반복 상태와 시간을 여러 줄로 배치한다', (tester) async {
@@ -710,3 +749,11 @@ ReadingSessionState _copyState(
   recognitionStatus: state.recognitionStatus,
   failure: failure ?? state.failure,
 );
+
+void _expectNoBoldDialogAction(WidgetTester tester) {
+  final actions = tester.widgetList<CupertinoDialogAction>(
+    find.byType(CupertinoDialogAction),
+  );
+  expect(actions, isNotEmpty);
+  expect(actions.where((action) => action.isDefaultAction), isEmpty);
+}

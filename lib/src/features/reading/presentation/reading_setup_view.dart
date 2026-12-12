@@ -73,14 +73,14 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
   @override
   Widget build(BuildContext context) {
     final scaledPickerTextHeight = MediaQuery.textScalerOf(context).scale(22);
-    final accessiblePickerItemExtent =
-        scaledPickerTextHeight + AppSpacing.extraLarge;
-    final pickerItemExtent = accessiblePickerItemExtent > AppTargets.preferred
+    final accessiblePickerItemExtent = scaledPickerTextHeight + AppSpacing.s24;
+    final pickerItemExtent =
+        accessiblePickerItemExtent > AppSize.targetPreferred
         ? accessiblePickerItemExtent
-        : AppTargets.preferred;
+        : AppSize.targetPreferred;
 
     return CupertinoPageScaffold(
-      backgroundColor: AppColors.canvas,
+      backgroundColor: AppColors.backgroundCommonPrimary,
       child: SafeArea(
         child: AnimatedBuilder(
           animation: widget.viewModel,
@@ -90,23 +90,26 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                 child: SingleChildScrollView(
                   key: const Key('reading-setup-content-scroll'),
                   padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.extraLarge,
-                    AppSpacing.extraLarge,
-                    AppSpacing.extraLarge,
-                    AppSpacing.large,
+                    AppSpacing.s24,
+                    AppSpacing.s24,
+                    AppSpacing.s24,
+                    AppSpacing.s16,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Center(
-                        child: Text('낭독 설정', style: AppTypography.dialogTitle),
+                        child: Text(
+                          '낭독 설정',
+                          style: AppTextStyles.heading01Semibold,
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.extraLarge),
+                      const SizedBox(height: AppSpacing.s24),
                       const Text(
                         '선택한 대본',
                         style: TextStyle(color: CupertinoColors.secondaryLabel),
                       ),
-                      const SizedBox(height: AppSpacing.small),
+                      const SizedBox(height: AppSpacing.s08),
                       Text(
                         widget.viewModel.script.title,
                         key: const Key('reading-setup-script-title'),
@@ -115,7 +118,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                             .navTitleTextStyle,
                       ),
                       if (widget.viewModel.startIssue case final issue?) ...[
-                        const SizedBox(height: AppSpacing.medium),
+                        const SizedBox(height: AppSpacing.s12),
                         Semantics(
                           liveRegion: true,
                           child: Text(
@@ -129,10 +132,13 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                         ),
                         if (issue ==
                             ReadingSetupStartIssue.permissionDenied) ...[
-                          const SizedBox(height: AppSpacing.small),
+                          const SizedBox(height: AppSpacing.s08),
                           Center(
                             child: ConstrainedBox(
-                              constraints: AppTargets.preferredConstraints,
+                              constraints: const BoxConstraints(
+                                minWidth: AppSize.targetPreferred,
+                                minHeight: AppSize.targetPreferred,
+                              ),
                               child: CupertinoButton(
                                 key: const Key('reading-setup-settings-button'),
                                 onPressed: widget.viewModel.isOpeningSettings
@@ -146,7 +152,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                           ),
                         ],
                       ],
-                      const SizedBox(height: AppSpacing.section),
+                      const SizedBox(height: AppSpacing.s32),
                       Semantics(
                         container: true,
                         label: '반복 횟수, ${widget.viewModel.repetitions}회 선택됨',
@@ -154,7 +160,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                           children: [
                             const Text('반복 횟수'),
                             SizedBox(
-                              height: 192,
+                              height: AppSize.pickerHeight,
                               child: CupertinoPicker.builder(
                                 key: const Key('reading-repetition-picker'),
                                 scrollController: _pickerController,
@@ -179,17 +185,17 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
               Container(
                 key: const Key('reading-setup-actions'),
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.extraLarge,
-                  AppSpacing.small,
-                  AppSpacing.extraLarge,
-                  AppSpacing.medium,
+                  AppSpacing.s24,
+                  AppSpacing.s08,
+                  AppSpacing.s24,
+                  AppSpacing.s12,
                 ),
                 decoration: const BoxDecoration(
-                  color: AppColors.canvas,
+                  color: AppColors.backgroundCommonPrimary,
                   border: Border(
                     top: BorderSide(
-                      color: AppColors.separator,
-                      width: AppStrokes.hairline,
+                      color: AppColors.strokeCommonPrimary,
+                      width: AppStroke.hairline,
                     ),
                   ),
                 ),
@@ -197,7 +203,10 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                   children: [
                     Expanded(
                       child: ConstrainedBox(
-                        constraints: AppTargets.preferredConstraints,
+                        constraints: const BoxConstraints(
+                          minWidth: AppSize.targetPreferred,
+                          minHeight: AppSize.targetPreferred,
+                        ),
                         child: CupertinoButton(
                           key: const Key('reading-setup-cancel-button'),
                           onPressed:
@@ -209,10 +218,13 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                         ),
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.small),
+                    const SizedBox(width: AppSpacing.s08),
                     Expanded(
                       child: ConstrainedBox(
-                        constraints: AppTargets.preferredConstraints,
+                        constraints: const BoxConstraints(
+                          minWidth: AppSize.targetPreferred,
+                          minHeight: AppSize.targetPreferred,
+                        ),
                         child: CupertinoButton.filled(
                           key: const Key('reading-setup-start-button'),
                           onPressed:
@@ -222,7 +234,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                               : _start,
                           child: widget.viewModel.isStarting
                               ? const CupertinoActivityIndicator(
-                                  color: CupertinoColors.white,
+                                  color: AppColors.foregroundInversePrimary,
                                 )
                               : Text(
                                   _startButtonLabel(

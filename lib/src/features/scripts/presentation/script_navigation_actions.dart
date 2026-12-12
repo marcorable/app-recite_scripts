@@ -1,31 +1,33 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:maltto/src/shared/design/app_tokens.dart';
 
-bool get usesExpandedNavigationActions =>
-    defaultTargetPlatform == TargetPlatform.android;
-
-final class ScriptNavigationActionBar extends StatelessWidget
-    implements PreferredSizeWidget {
-  const ScriptNavigationActionBar({
-    this.leading,
-    required this.trailing,
+final class ScriptNavigationBarButton extends StatelessWidget {
+  const ScriptNavigationBarButton({
+    required this.semanticLabel,
+    required this.onPressed,
+    required this.child,
+    this.semanticHint,
     super.key,
   });
 
-  final Widget? leading;
-  final Widget trailing;
-
-  @override
-  Size get preferredSize => const Size.fromHeight(AppTargets.preferred);
+  final String semanticLabel;
+  final String? semanticHint;
+  final VoidCallback? onPressed;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: AppTargets.preferred,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.small),
-        child: Row(children: [?leading, const Spacer(), trailing]),
+    return Semantics(
+      button: true,
+      enabled: onPressed != null,
+      label: semanticLabel,
+      hint: semanticHint,
+      onTap: onPressed,
+      excludeSemantics: true,
+      child: CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: onPressed,
+        child: child,
       ),
     );
   }
@@ -54,9 +56,12 @@ final class ScriptNavigationButton extends StatelessWidget {
       onTap: onPressed,
       excludeSemantics: true,
       child: ConstrainedBox(
-        constraints: AppTargets.preferredConstraints,
+        constraints: const BoxConstraints(
+          minWidth: AppSize.targetPreferred,
+          minHeight: AppSize.targetPreferred,
+        ),
         child: CupertinoButton(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.medium),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
           onPressed: onPressed,
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -83,7 +88,7 @@ final class ScriptNavigationActionOverlay extends StatelessWidget {
       child: Align(
         alignment: AlignmentDirectional.topEnd,
         child: Padding(
-          padding: const EdgeInsetsDirectional.only(end: AppSpacing.large),
+          padding: const EdgeInsetsDirectional.only(end: AppSpacing.s16),
           child: trailing,
         ),
       ),
