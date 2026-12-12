@@ -12,7 +12,7 @@ void main() {
           widget is DecoratedBox &&
           widget.decoration ==
               const BoxDecoration(
-                borderRadius: AppRadius.radius18,
+                borderRadius: AppRadius.r18,
                 boxShadow: AppElevation.normal,
               ),
     );
@@ -28,13 +28,13 @@ void main() {
                   color: AppColors.strokeInversePrimary,
                   width: AppStroke.hairline,
                 ),
-                borderRadius: AppRadius.radius18,
+                borderRadius: AppRadius.r18,
               ),
     );
 
     expect(outerSurface, findsOneWidget);
     expect(clip, findsOneWidget);
-    expect(tester.widget<ClipRRect>(clip).borderRadius, AppRadius.radius18);
+    expect(tester.widget<ClipRRect>(clip).borderRadius, AppRadius.r18);
     expect(find.ancestor(of: clip, matching: outerSurface), findsOneWidget);
     expect(find.ancestor(of: outerSurface, matching: clip), findsNothing);
     expect(find.ancestor(of: blur, matching: clip), findsOneWidget);
@@ -60,7 +60,7 @@ void main() {
                   color: AppColors.strokeCommonPrimary,
                   width: AppStroke.hairline,
                 ),
-                borderRadius: AppRadius.radius18,
+                borderRadius: AppRadius.r18,
               ),
     );
     expect(surface, findsOneWidget);

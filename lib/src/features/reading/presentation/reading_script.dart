@@ -77,7 +77,7 @@ final class _ReadingScriptState extends State<_ReadingScript> {
       } else {
         await _scrollController.animateTo(
           target,
-          duration: AppMotion.duration5,
+          duration: AppMotion.d5,
           curve: Curves.easeInOut,
         );
       }
@@ -97,14 +97,14 @@ final class _ReadingScriptState extends State<_ReadingScript> {
       key: const Key('reading-script-scroll'),
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.spacing16,
-        AppSpacing.spacing24,
-        AppSpacing.spacing16,
-        AppSize.controlMoveBack + AppSpacing.spacing16,
+        AppSpacing.s16,
+        AppSpacing.s24,
+        AppSpacing.s16,
+        AppSize.controlMoveBack + AppSpacing.s16,
       ),
       child: Wrap(
-        spacing: AppSpacing.spacing04,
-        runSpacing: AppSpacing.spacing08,
+        spacing: AppSpacing.s04,
+        runSpacing: AppSpacing.s08,
         children: [
           for (var index = 0; index < widget.state.words.length; index++)
             _ReadingWord(
@@ -153,7 +153,7 @@ final class _ReadingWord extends StatelessWidget {
   Widget build(BuildContext context) {
     final readingStyle = CupertinoTheme.of(context).textTheme.textStyle
         .copyWith(
-          fontSize: AppTypography.size24,
+          fontSize: AppTypography.s24,
           height: AppTypography.lineHeightReading,
           fontWeight: status == _ReadingWordStatus.pending
               ? AppTypography.weightRegular
@@ -175,11 +175,11 @@ final class _ReadingWord extends StatelessWidget {
       excludeSemantics: true,
       child: AnimatedContainer(
         key: isCurrent ? const Key('reading-current-word') : null,
-        duration: reduceMotion ? AppMotion.duration0 : AppMotion.duration4,
+        duration: reduceMotion ? AppMotion.d0 : AppMotion.d4,
         curve: Curves.easeInOut,
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.spacing08,
-          vertical: AppSpacing.spacing04,
+          horizontal: AppSpacing.s08,
+          vertical: AppSpacing.s04,
         ),
         decoration: BoxDecoration(
           color: status == _ReadingWordStatus.current

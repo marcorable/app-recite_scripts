@@ -36,7 +36,7 @@ final class AppSheetAction extends StatelessWidget {
 final class AppGlassSurface extends StatelessWidget {
   const AppGlassSurface({
     required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.spacing12),
+    this.padding = const EdgeInsets.all(AppSpacing.s12),
     super.key,
   });
   final Widget child;
@@ -56,7 +56,7 @@ final class AppGlassSurface extends StatelessWidget {
               : AppColors.strokeInversePrimary,
           width: AppStroke.hairline,
         ),
-        borderRadius: AppRadius.radius18,
+        borderRadius: AppRadius.r18,
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -64,11 +64,11 @@ final class AppGlassSurface extends StatelessWidget {
         ? surface
         : DecoratedBox(
             decoration: const BoxDecoration(
-              borderRadius: AppRadius.radius18,
+              borderRadius: AppRadius.r18,
               boxShadow: AppElevation.normal,
             ),
             child: ClipRRect(
-              borderRadius: AppRadius.radius18,
+              borderRadius: AppRadius.r18,
               child: BackdropFilter(
                 filter: ImageFilter.blur(
                   sigmaX: AppBlur.glass,

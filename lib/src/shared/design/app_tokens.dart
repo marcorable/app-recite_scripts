@@ -23,17 +23,17 @@ abstract final class AppColors {
 }
 
 abstract final class AppSpacing {
-  static const double spacing04 = 4;
-  static const double spacing08 = 8;
-  static const double spacing12 = 12;
-  static const double spacing16 = 16;
-  static const double spacing24 = 24;
-  static const double spacing32 = 32;
+  static const double s04 = 4;
+  static const double s08 = 8;
+  static const double s12 = 12;
+  static const double s16 = 16;
+  static const double s24 = 24;
+  static const double s32 = 32;
 }
 
 abstract final class AppRadius {
-  static const BorderRadius radius18 = BorderRadius.all(Radius.circular(18));
-  static const BorderRadius radius20 = BorderRadius.vertical(
+  static const BorderRadius r18 = BorderRadius.all(Radius.circular(18));
+  static const BorderRadius r20 = BorderRadius.vertical(
     top: Radius.circular(20),
   );
   static const BorderRadius full = BorderRadius.all(Radius.circular(999));
@@ -56,14 +56,14 @@ abstract final class AppStroke {
 abstract final class AppTypography {
   static const FontWeight weightRegular = FontWeight.w400;
   static const FontWeight weightSemibold = FontWeight.w600;
-  static const double size24 = 24;
+  static const double s24 = 24;
   static const double lineHeightReading = 1.45;
 }
 
 abstract final class AppMotion {
-  static const Duration duration0 = Duration.zero;
-  static const Duration duration4 = Duration(milliseconds: 200);
-  static const Duration duration5 = Duration(milliseconds: 250);
+  static const Duration d0 = Duration.zero;
+  static const Duration d4 = Duration(milliseconds: 200);
+  static const Duration d5 = Duration(milliseconds: 250);
 }
 
 abstract final class AppTextStyles {

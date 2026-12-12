@@ -24,8 +24,8 @@ final class _RunningSession extends StatelessWidget {
           ],
         ),
         Positioned(
-          right: AppSpacing.spacing16,
-          bottom: AppSpacing.spacing16,
+          right: AppSpacing.s16,
+          bottom: AppSpacing.s16,
           child: _MoveBackAction(
             canMoveBack: (state.currentWordIndex ?? 0) > 0,
             onMoveBack: onMoveBack,
@@ -93,7 +93,7 @@ final class _ReadingStatus extends StatelessWidget {
                 ? AppColors.foregroundBrandPrimary
                 : CupertinoColors.secondaryLabel,
           ),
-          const SizedBox(width: AppSpacing.spacing08),
+          const SizedBox(width: AppSpacing.s08),
           Flexible(child: Text(recognitionText, style: statusStyle)),
         ],
       ),
@@ -103,20 +103,20 @@ final class _ReadingStatus extends StatelessWidget {
       children: [
         if (state.showsRepetition) ...[
           repetitionStatus,
-          const SizedBox(width: AppSpacing.spacing12),
+          const SizedBox(width: AppSpacing.s12),
         ],
         elapsedStatus,
       ],
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.spacing16,
-        AppSpacing.spacing12,
-        AppSpacing.spacing16,
-        AppSpacing.spacing08,
+        AppSpacing.s16,
+        AppSpacing.s12,
+        AppSpacing.s16,
+        AppSpacing.s08,
       ),
       child: AppGlassSurface(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.spacing16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             minHeight: AppSize.controlStatusBar,
@@ -140,16 +140,15 @@ final class _ReadingStatus extends StatelessWidget {
               final requiredWidth =
                   (showsRecognition
                       ? AppSize.iconSmall +
-                            AppSpacing.spacing08 +
+                            AppSpacing.s08 +
                             textWidth(recognitionText, statusStyle) +
-                            AppSpacing.spacing12
+                            AppSpacing.s12
                       : 0) +
                   (state.showsRepetition
-                      ? textWidth(repetitionText, statusStyle) +
-                            AppSpacing.spacing12
+                      ? textWidth(repetitionText, statusStyle) + AppSpacing.s12
                       : 0) +
                   textWidth(elapsedText, elapsedStyle) +
-                  AppSpacing.spacing08;
+                  AppSpacing.s08;
               if (requiredWidth > constraints.maxWidth) {
                 return Column(
                   key: const Key('reading-status-stacked'),
@@ -162,13 +161,13 @@ final class _ReadingStatus extends StatelessWidget {
                       ),
                     if (state.showsRepetition) ...[
                       if (showsRecognition)
-                        const SizedBox(height: AppSpacing.spacing08),
+                        const SizedBox(height: AppSpacing.s08),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: repetitionStatus,
                       ),
                     ],
-                    const SizedBox(height: AppSpacing.spacing08),
+                    const SizedBox(height: AppSpacing.s08),
                     Align(
                       alignment: Alignment.centerRight,
                       child: elapsedStatus,
@@ -202,7 +201,7 @@ final class _MoveBackAction extends StatelessWidget {
     return SizedBox.square(
       dimension: AppSize.controlMoveBack,
       child: AppGlassSurface(
-        padding: const EdgeInsets.all(AppSpacing.spacing08),
+        padding: const EdgeInsets.all(AppSpacing.s08),
         child: Semantics(
           button: true,
           enabled: canMoveBack,

@@ -150,7 +150,7 @@ final class _ScriptListViewState extends State<ScriptListView> {
             height: MediaQuery.sizeOf(sheetContext).height
                 .clamp(0, AppSize.sheetMaxHeight),
             child: ClipRRect(
-              borderRadius: AppRadius.radius20,
+              borderRadius: AppRadius.r20,
               child: widget.readingSetupBuilder(script),
             ),
           ),
@@ -301,7 +301,7 @@ final class _ScriptListViewState extends State<ScriptListView> {
                   else
                     SliverPadding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.spacing16,
+                        vertical: AppSpacing.s16,
                       ),
                       sliver: SliverSafeArea(
                         left: false,

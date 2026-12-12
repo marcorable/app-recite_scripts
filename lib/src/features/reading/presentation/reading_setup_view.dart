@@ -73,8 +73,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
   @override
   Widget build(BuildContext context) {
     final scaledPickerTextHeight = MediaQuery.textScalerOf(context).scale(22);
-    final accessiblePickerItemExtent =
-        scaledPickerTextHeight + AppSpacing.spacing24;
+    final accessiblePickerItemExtent = scaledPickerTextHeight + AppSpacing.s24;
     final pickerItemExtent =
         accessiblePickerItemExtent > AppSize.targetPreferred
         ? accessiblePickerItemExtent
@@ -91,10 +90,10 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                 child: SingleChildScrollView(
                   key: const Key('reading-setup-content-scroll'),
                   padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.spacing24,
-                    AppSpacing.spacing24,
-                    AppSpacing.spacing24,
-                    AppSpacing.spacing16,
+                    AppSpacing.s24,
+                    AppSpacing.s24,
+                    AppSpacing.s24,
+                    AppSpacing.s16,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -105,12 +104,12 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                           style: AppTextStyles.heading01Semibold,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.spacing24),
+                      const SizedBox(height: AppSpacing.s24),
                       const Text(
                         '선택한 대본',
                         style: TextStyle(color: CupertinoColors.secondaryLabel),
                       ),
-                      const SizedBox(height: AppSpacing.spacing08),
+                      const SizedBox(height: AppSpacing.s08),
                       Text(
                         widget.viewModel.script.title,
                         key: const Key('reading-setup-script-title'),
@@ -119,7 +118,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                             .navTitleTextStyle,
                       ),
                       if (widget.viewModel.startIssue case final issue?) ...[
-                        const SizedBox(height: AppSpacing.spacing12),
+                        const SizedBox(height: AppSpacing.s12),
                         Semantics(
                           liveRegion: true,
                           child: Text(
@@ -133,7 +132,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                         ),
                         if (issue ==
                             ReadingSetupStartIssue.permissionDenied) ...[
-                          const SizedBox(height: AppSpacing.spacing08),
+                          const SizedBox(height: AppSpacing.s08),
                           Center(
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(
@@ -153,7 +152,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                           ),
                         ],
                       ],
-                      const SizedBox(height: AppSpacing.spacing32),
+                      const SizedBox(height: AppSpacing.s32),
                       Semantics(
                         container: true,
                         label: '반복 횟수, ${widget.viewModel.repetitions}회 선택됨',
@@ -186,10 +185,10 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
               Container(
                 key: const Key('reading-setup-actions'),
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.spacing24,
-                  AppSpacing.spacing08,
-                  AppSpacing.spacing24,
-                  AppSpacing.spacing12,
+                  AppSpacing.s24,
+                  AppSpacing.s08,
+                  AppSpacing.s24,
+                  AppSpacing.s12,
                 ),
                 decoration: const BoxDecoration(
                   color: AppColors.backgroundCommonPrimary,
@@ -219,7 +218,7 @@ final class _ReadingSetupViewState extends State<ReadingSetupView>
                         ),
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.spacing08),
+                    const SizedBox(width: AppSpacing.s08),
                     Expanded(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(

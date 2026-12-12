@@ -11,7 +11,7 @@ final class ScriptEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.spacing24),
+        padding: const EdgeInsets.all(AppSpacing.s24),
         child: Semantics(
           container: true,
           label: '저장된 대본 없음',
@@ -19,7 +19,7 @@ final class ScriptEmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('저장된 대본이 없습니다.', textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.spacing24),
+              const SizedBox(height: AppSpacing.s24),
               ConstrainedBox(
                 constraints: const BoxConstraints(
                   minWidth: AppSize.targetPreferred,
@@ -47,12 +47,12 @@ final class ScriptLoadError extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.spacing24),
+        padding: const EdgeInsets.all(AppSpacing.s24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('대본을 불러오지 못했습니다.', textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.spacing24),
+            const SizedBox(height: AppSpacing.s24),
             ConstrainedBox(
               constraints: const BoxConstraints(
                 minWidth: AppSize.targetPreferred,
@@ -96,15 +96,15 @@ final class ScriptListTile extends StatelessWidget {
             label: '대본 제목, ${script.title}',
             child: Padding(
               padding: const EdgeInsets.only(
-                left: AppSpacing.spacing16,
-                right: AppSpacing.spacing08,
+                left: AppSpacing.s16,
+                right: AppSpacing.s08,
               ),
               child: Row(
                 children: [
                   Expanded(
                     child: CupertinoButton(
                       padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.spacing16,
+                        vertical: AppSpacing.s16,
                       ),
                       alignment: Alignment.centerLeft,
                       onPressed: onSelected,
@@ -116,7 +116,7 @@ final class ScriptListTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.spacing08),
+                  const SizedBox(width: AppSpacing.s08),
                   SizedBox.square(
                     dimension: AppSize.targetPreferred,
                     child: CupertinoButton(
@@ -140,7 +140,7 @@ final class ScriptListTile extends StatelessWidget {
           Container(
             key: ValueKey('script-list-divider-${script.id}'),
             height: separatorHeight,
-            margin: const EdgeInsets.only(left: AppSpacing.spacing16),
+            margin: const EdgeInsets.only(left: AppSpacing.s16),
             color: AppColors.strokeCommonPrimary,
           ),
         ],
