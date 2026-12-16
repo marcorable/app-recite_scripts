@@ -26,6 +26,9 @@ flutter pub get
 ```
 
 - 화면을 바꾸면 큰 글씨(`large-text`)에서도 양 플랫폼을 확인한다. 스크린샷은 커밋하지 않는다.
+- 화면을 일부러 바꿨으면 골든 이미지를 `flutter test --update-goldens test/widget`로 갱신한다. 비교는 픽셀 차이를 2%까지 허용하지만(`test/flutter_test_config.dart`) 갱신은 허용 범위 안의 이미지도 다시 쓰므로, 의도한 화면의 이미지만 커밋한다.
+- Android 네이티브 코드를 고치면 `android/`에서 `./gradlew :app:testDebugUnitTest`를 돌린다. CI는 돌리지만 `scripts/test.sh`에는 없다. `gradlew`는 커밋하지 않는 파일이라 없으면 `flutter build apk --debug`로 먼저 만들고, Java 버전 때문에 실패하면 `JAVA_HOME`을 `flutter doctor -v`에 나오는 Java로 맞춘다.
+- Flutter 버전을 올릴 때는 다섯 곳을 함께 고친다: `.github/workflows/flutter-ci.yml`, `ios/ci_scripts/ci_post_clone.sh`, `README.md`, `CLAUDE.md`, `.claude/skills/release/deployment.md`.
 - drift 스키마나 `pigeons/`를 고치면 생성물을 다시 만들어 함께 커밋한다: `dart run build_runner build`, `dart run pigeon --input pigeons/<파일>.dart`.
 - 정적 분석 기준 `analysis_options.base.yaml`은 marcorable-squad `fields/flutter/lint/`의 사본이다. 기준을 바꾸려면 squad에서 고치고 `sync.sh`로 복사한다. 이 저장소만의 예외는 `analysis_options.yaml`에 둔다.
 - `ios/`의 `.swiftlint.base.yml`, `.swiftformat`, `.editorconfig`는 marcorable-squad `fields/ios/lint/`의 사본이다. `sync.sh`에 `--dir ios`를 붙여 복사한다. 이 저장소만의 예외는 `ios/.swiftlint.yml`에 둔다. 도구는 `mise install`로 설치한다.
