@@ -28,6 +28,8 @@ flutter pub get
 - 화면을 바꾸면 큰 글씨(`large-text`)에서도 양 플랫폼을 확인한다. 스크린샷은 커밋하지 않는다.
 - drift 스키마나 `pigeons/`를 고치면 생성물을 다시 만들어 함께 커밋한다: `dart run build_runner build`, `dart run pigeon --input pigeons/<파일>.dart`.
 - 정적 분석 기준 `analysis_options.base.yaml`은 marcorable-squad `fields/flutter/lint/`의 사본이다. 기준을 바꾸려면 squad에서 고치고 `sync.sh`로 복사한다. 이 저장소만의 예외는 `analysis_options.yaml`에 둔다.
+- `ios/`의 `.swiftlint.base.yml`, `.swiftformat`, `.editorconfig`는 marcorable-squad `fields/ios/lint/`의 사본이다. `sync.sh`에 `--dir ios`를 붙여 복사한다. 이 저장소만의 예외는 `ios/.swiftlint.yml`에 둔다. 도구는 `mise install`로 설치한다.
+- `.claude/settings.json`은 marcorable-squad `fields/claude-settings.json`의 사본이다. 두 분야의 `sync.sh`가 함께 복사한다.
 
 ## 꼭 지킬 제약
 
