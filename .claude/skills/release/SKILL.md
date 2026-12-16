@@ -19,7 +19,7 @@ release → main: 테스트를 마친 정식 출시 후보
 
 1. **배포 승인.** 배포 실행과 대상 버전은 Marco가 정한다. 사용자에게 보이는 버전을 올릴 때만 `pubspec.yaml`의 `version`에서 `+` 앞부분을 바꾼다. 빌드 번호는 CI가 정하므로 커밋하지 않는다. 자세한 값의 출처는 [deployment.md](deployment.md)에 있다.
 2. **release로 올리기 전.** `develop`의 CI가 통과했는지 확인한다. 배포 설정(workflow, `fastlane/Fastfile`, `ios/ci_scripts/`)을 바꿨다면 [deployment.md](deployment.md)의 시크릿·Environment 표와 맞는지 본다.
-   - `docs/product/기본기능확인.md`의 항목을 올릴 커밋에서 모두 통과했는지 출시 QA 이슈(Linear)에서 확인한다. 통과하지 못했거나 확인하지 못한 항목이 있거나 그 뒤에 커밋이 더 들어갔으면 올리지 않고 Marco에게 묻는다.
+   - `docs/product/기본기능확인.md`의 항목을 올릴 커밋에서 모두 통과했는지 출시 QA 이슈(Linear)에서 확인한다. 통과하지 않은 항목이 있는데 그대로 출시하기로 한 Marco의 결정이 이슈에 없거나, 확인한 뒤에 커밋이 더 들어갔으면 올리지 않고 Marco에게 묻는다.
    - 배포가 끝나면 TestFlight와 Play 내부 테스트 빌드를 켜서 짧게 확인해 달라고 Marco에게 알린다.
 3. **Firebase 수집 확인.** Analytics, Crashlytics, App Check 경로를 바꿨거나 새 Firebase 프로젝트 설정을 넣었으면 [firebase-verification.md](firebase-verification.md)대로 양 플랫폼에서 확인한다. Debug token은 인증 정보이므로 어디에도 붙여 넣지 않는다.
 4. **실기기 게이트.** 출시 후보는 `device-diagnostics` 스킬의 개인정보 검증과 장시간 낭독 진단을 거친다.
