@@ -23,6 +23,7 @@ release → main: 테스트를 마친 정식 출시 후보
 4. **실기기 게이트.** 출시 후보는 `device-diagnostics` 스킬의 개인정보 검증과 장시간 낭독 진단을 거친다.
 5. **심사 제출.** [review-notes.md](review-notes.md)의 재현 순서를 최종 빌드에서 직접 따라 해 보고, 결과를 작업 이슈에 적은 뒤 Notes를 복사한다. 화면이나 흐름이 달라졌으면 Notes부터 고친다.
 6. **암호화 선언.** 암호화 관련 기능이나 라이브러리를 추가했으면 `Info.plist`의 `ITSAppUsesNonExemptEncryption`을 그대로 두지 말고 [deployment.md](deployment.md)의 수출 규정 항목을 다시 검토한다.
+7. **Figma 버전 기록.** 정식 출시하고 git 태그를 단 뒤, 그 시점의 디자인을 Figma MCP의 `save_file_version`으로 남긴다. `title`은 태그와 같은 값(예: `v0.2.0`), `description`은 이번 버전에서 바뀐 화면의 요약이다. 파일은 `Maltto`이고, 파일 키는 marcorable-squad의 `roles/designer/skills/design-start/figma-conventions.md`에 있다. 도구가 없거나 실패하면 건너뛰지 말고 Marco에게 알린다.
 
 ## 하지 않는 것
 
