@@ -45,6 +45,43 @@ void main() {
     await pumpEventQueue();
     expect(viewModel.scripts, isEmpty);
   });
+
+  test('목록 ViewModel은 불러오기 실패를 알리고 다시 시도하면 목록을 보여 준다', () async {
+    final repository = _FakeScriptRepository()..watchFailures = 1;
+    await repository.create(title: '다시 불러올 대본', body: '실패 뒤에 표시합니다.');
+    final viewModel = ScriptListViewModel(repository);
+    addTearDown(viewModel.dispose);
+
+    viewModel.load();
+    await pumpEventQueue();
+    expect(viewModel.isLoading, isFalse);
+    expect(viewModel.hasLoadError, isTrue);
+    expect(viewModel.scripts, isEmpty);
+
+    final retrying = viewModel.retry();
+    expect(viewModel.hasLoadError, isTrue);
+    await retrying;
+    expect(viewModel.isLoading, isTrue);
+    expect(viewModel.hasLoadError, isFalse);
+
+    await pumpEventQueue();
+    expect(viewModel.isLoading, isFalse);
+    expect(viewModel.hasLoadError, isFalse);
+    expect(viewModel.scripts.single.title, '다시 불러올 대본');
+  });
+
+  test('목록 ViewModel은 삭제에 실패하면 false를 돌려주고 목록을 유지한다', () async {
+    final repository = _FakeScriptRepository()..failDelete = true;
+    final viewModel = ScriptListViewModel(repository);
+    addTearDown(viewModel.dispose);
+    viewModel.load();
+    await repository.create(title: '남을 대본', body: '삭제되지 않습니다.');
+    await pumpEventQueue();
+
+    expect(await viewModel.deleteScript(viewModel.scripts.single.id), isFalse);
+    await pumpEventQueue();
+    expect(viewModel.scripts.single.title, '남을 대본');
+  });
 }
 
 final class _FakeScriptRepository implements ScriptRepository {
@@ -52,9 +89,15 @@ final class _FakeScriptRepository implements ScriptRepository {
   final _scripts = <Script>[];
   int createCalls = 0;
   String? lastCreatedBody;
+  int watchFailures = 0;
+  bool failDelete = false;
 
   @override
   Stream<List<Script>> watchAll() async* {
+    if (watchFailures > 0) {
+      watchFailures -= 1;
+      throw StateError('불러오기 실패');
+    }
     yield List.unmodifiable(_scripts);
     yield* _controller.stream;
   }
@@ -81,6 +124,7 @@ final class _FakeScriptRepository implements ScriptRepository {
 
   @override
   Future<void> delete(int id) async {
+    if (failDelete) throw StateError('삭제 실패');
     _scripts.removeWhere((script) => script.id == id);
     _controller.add(List.unmodifiable(_scripts));
   }
