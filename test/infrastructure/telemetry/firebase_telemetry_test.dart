@@ -100,6 +100,38 @@ void main() {
     expect(handled, isTrue);
     expect(crash.fatalRecordingCount, 1);
   });
+
+  test('Flutter 오류는 설치한 처리기를 거쳐 Crashlytics로 넘긴다', () async {
+    final crash = _FakeCrashTelemetry();
+
+    await initializeFirebaseTelemetry(
+      analytics: _FakeAnalyticsTelemetry(),
+      crashTelemetry: crash,
+      debugVerification: false,
+    );
+
+    final details = FlutterErrorDetails(
+      exception: StateError('직접 쓴 테스트 오류'),
+      stack: StackTrace.current,
+    );
+    FlutterError.onError!(details);
+
+    expect(crash.flutterFatalErrors, [details]);
+  });
+
+  test('Crashlytics 준비에 실패하면 오류 처리기를 설치하지 않는다', () async {
+    FlutterError.onError = FlutterError.presentError;
+    PlatformDispatcher.instance.onError = null;
+
+    await initializeFirebaseTelemetry(
+      analytics: _FakeAnalyticsTelemetry(),
+      crashTelemetry: _FakeCrashTelemetry(failCollectionSetup: true),
+      debugVerification: false,
+    );
+
+    expect(FlutterError.onError, same(FlutterError.presentError));
+    expect(PlatformDispatcher.instance.onError, isNull);
+  });
 }
 
 final class _FakeAnalyticsTelemetry implements AnalyticsTelemetry {
@@ -143,6 +175,7 @@ final class _FakeCrashTelemetry implements CrashTelemetry {
   bool? collectionEnabled;
   int debugVerificationCount = 0;
   int fatalRecordingCount = 0;
+  final flutterFatalErrors = <FlutterErrorDetails>[];
 
   @override
   Future<void> setCollectionEnabled(bool enabled) async {
@@ -161,7 +194,9 @@ final class _FakeCrashTelemetry implements CrashTelemetry {
   }
 
   @override
-  void recordFlutterFatalError(FlutterErrorDetails details) {}
+  void recordFlutterFatalError(FlutterErrorDetails details) {
+    flutterFatalErrors.add(details);
+  }
 
   @override
   Future<void> recordFatalError(Object error, StackTrace stackTrace) async {
